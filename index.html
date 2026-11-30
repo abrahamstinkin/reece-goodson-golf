@@ -14,7 +14,6 @@
       --fairway: #28a75b;
       --fairway-hover: #218f4d;
       --mint-light: #86efac;
-      --mint-badge: #dcfce7;
       --mint-soft: #ecfdf5;
       --amber-soft: #fef3c7;
       --amber-text: #92400e;
@@ -95,24 +94,23 @@
     }
 
     .brand-badge {
-      width: 54px;
-      height: 54px;
-      background-color: var(--mint-badge);
-      border: 1.5px solid var(--mint-light);
-      border-radius: 12px;
+      width: 60px;
+      height: 60px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       flex-shrink: 0;
     }
 
     .brand-logo {
-      width: 145%;
-      height: 145%;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
-      mix-blend-mode: multiply;
       display: block;
     }
 
@@ -813,7 +811,6 @@
           <li><a href="#video">Swing Video</a></li>
           <li><a href="#results">Results</a></li>
           <li><a href="#schedule">2027 Schedule</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
         <a href="#contact" class="btn-primary">Contact Me</a>
       </div>
@@ -821,7 +818,7 @@
 
     <div class="hero-content">
       <div>
-        <p class="hero-eyebrow">Class of 2029 · The Benjamin School | Palm Beach, FL</p>
+        <p class="hero-eyebrow">Class of 2029 | The Benjamin School | Palm Beach, FL</p>
         <h1 class="hero-title">Reece<br />Goodson</h1>
         <p class="hero-vitals">Lefty golfer &nbsp;·&nbsp; 6'1" &nbsp;·&nbsp; 180 pounds &nbsp;·&nbsp; 0.1 HI</p>
         <a href="#results" class="btn-primary">View Tournament Results &rarr;</a>
@@ -1009,4 +1006,209 @@
             <div class="contact-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <div>
+              <div class="contact-role">Direct Email</div>
+              <div class="contact-name">Reece Goodson</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <a href="mailto:reecegoodson1@gmail.com">reecegoodson1@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-header">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </div>
+            <div>
+              <div class="contact-role">Golf Social &amp; Highlights</div>
+              <div class="contact-name">Instagram</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <a href="https://instagram.com/reecegoodson.golf" target="_blank" rel="noopener">@reecegoodson.golf</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Reece Goodson Golf &middot; Class of 2029 Recruiting Profile
+  </footer>
+
+  <!-- ================= TOURNAMENT DATA & GOOGLE SHEET SYNC ================= -->
+  <script>
+    // Optional Phase 2: Paste Renee's published Google Sheet CSV URL between the quotes below.
+    // Leave blank to display the built-in 2025–2026 tournament log below.
+    const SHEET_CSV_URL = "";
+
+    const TOURNAMENT_CSV = `Year,Date,Tournament,Yardage,Result
+2026,Dec. 27-30,Donald Ross Junior Championship at Pinehurst,,Coming Up
+2026,12/21 - 23,2026 First Tee Miami Doral Junior Classic,,Coming Up
+2026,Nov. 27-29,The Junior Tour Thanksgiving Championship at Cabot,,"75-74, 8th place"
+2026,Oct. 24-25,HJT Orlando Fall Junior Open at Eagle Creek,6857 yards,"79-74, T23"
+2026,Sept. 26-27,JGNC Florida Regional Final at Mission Inn,6700 yards,"80-76, T20"
+2026,Sept. 5-7,SFPGA Jim McClean Labor Day Classic at PGA National,6760 yards,78-77-83
+2026,July 20-23,FJT Junior Match Play,6902 yards,"80-76, T15"
+2026,June 6-7,SFPGA Medalist Tour at PGA National,6742 yards,77-82
+2026,June 1-4,AJGA Junior All-Star at Fleming Island,6662 yards,71-76-76-79
+2026,May 25-28,AJGA Punta Gorda at Aileron Golf Club,6850 yards,"79-77-78, T15"
+2026,April 4-5,HJGT PGA National Spring Junior Open,6742 yards,84-78
+2026,March 14-15,"Georgia Southern Junior Classic, PGA Junior Tour",6700 yards,"76-79, T17"
+2026,March 7-8,"FJT Rockledge Open, (13-15)",6398 yards,"73-76, T5"
+2026,Feb. 7-8,"SFPGA Medalist Tour, Links of Boynton Beach",6308 yards,82-82
+2026,Jan. 24-25,FJT Hawkstone Junior Open (13-15),6349 yards,"75-78, T25"
+2025,Dec. 29-30,"Donald Ross Junior Championship, Pinehurst",5883 yards,"76-77, T21"
+2025,Dec. 18-19,2025 First Tee Miami Doral Junior Classic,6383 yards,"73-74-77, T14"
+2025,Nov. 8-9,HJT Saddlebrook Winter Junior Open,6480 yards,"73-79, 1st"`;
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (char === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            field += char;
+          }
+        } else {
+          if (char === '"') {
+            inQuotes = true;
+          } else if (char === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (char === "\r" && next === "\n") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (char === "\n" || char === "\r") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += char;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(cell => cell !== ""));
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getBadgeClass(resultText) {
+      const lower = String(resultText).toLowerCase();
+      if (lower.includes("coming up")) return "score-chip upcoming";
+      if (/\b(?:1st|2nd|3rd|[4-9]th|10th|t(?:[1-9]|10))\b/i.test(resultText)) {
+        return "score-chip highlight";
+      }
+      return "score-chip";
+    }
+
+    function renderTournaments(csvText, isLive) {
+      const rows = parseCSV(csvText);
+      const tbody = document.getElementById("tournament-tbody");
+      const statusBadge = document.getElementById("sync-status");
+
+      if (rows.length < 2) {
+        tbody.innerHTML = `<tr><td colspan="4" class="status-msg">No tournament entries found.</td></tr>`;
+        return;
+      }
+
+      const headers = rows[0].map(h => h.toLowerCase());
+      const dataRows = rows.slice(1);
+
+      const idx = {
+        year: headers.findIndex(h => h.includes("year")),
+        date: headers.findIndex(h => h.includes("date")),
+        tournament: headers.findIndex(h => h.includes("tournament")),
+        yardage: headers.findIndex(h => h.includes("yard")),
+        result: headers.findIndex(h => h.includes("result") || h.includes("score") || h.includes("finish"))
+      };
+
+      let lastYear = "";
+      const html = [];
+
+      dataRows.forEach(r => {
+        const year = idx.year >= 0 ? (r[idx.year] || "") : "";
+        const date = r[idx.date] || "";
+        const tournament = r[idx.tournament] || "";
+        const yardage = r[idx.yardage] || "";
+        const result = r[idx.result] || "";
+
+        if (year && year !== lastYear) {
+          lastYear = year;
+          if (year !== "2026") {
+            html.push(`<tr class="year-divider"><td colspan="4">${escapeHTML(year)}</td></tr>`);
+          }
+        }
+
+        html.push(`
+          <tr>
+            <td class="date-cell">${escapeHTML(date)}</td>
+            <td class="tourney-name">${escapeHTML(tournament)}</td>
+            <td class="yardage-cell">${escapeHTML(yardage)}</td>
+            <td class="result-cell">
+              <span class="${getBadgeClass(result)}">${escapeHTML(result)}</span>
+            </td>
+          </tr>
+        `);
+      });
+
+      tbody.innerHTML = html.join("");
+      statusBadge.textContent = isLive ? "Synced with Google Sheet" : "2025 – 2026 Season Log";
+    }
+
+    async function init() {
+      if (!SHEET_CSV_URL) {
+        renderTournaments(TOURNAMENT_CSV, false);
+        return;
+      }
+
+      try {
+        const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+        const response = await fetch(`${SHEET_CSV_URL}${sep}_=${Date.now()}`);
+        if (!response.ok) throw new Error("Network error");
+        const csvText = await response.text();
+        renderTournaments(csvText, true);
+      } catch (err) {
+        console.error("Falling back to built-in tournament data:", err);
+        renderTournaments(TOURNAMENT_CSV, false);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
