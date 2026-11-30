@@ -964,32 +964,68 @@
     </div>
   </section>
 
-  <!-- ================= UPCOMING 2027 SCHEDULE ================= -->
-  <section class="section" id="schedule" style="padding-top: 8px;">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <div class="section-eyebrow">Looking Ahead</div>
-          <h2 class="section-title">Upcoming 2027 Schedule</h2>
-        </div>
-      </div>
+/* ================= UPCOMING 2027 SCHEDULE ================= */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
 
-      <div class="schedule-grid">
-        <div class="schedule-card">
-          <div class="schedule-date">Jan. 9–10, 2027</div>
-          <div class="schedule-event">FJT Sarasota</div>
-          <div class="schedule-tag">Florida Junior Tour</div>
-        </div>
+    .schedule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--fairway);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(14, 36, 24, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
 
-        <div class="schedule-card">
-          <div class="schedule-date">May 12, 2027</div>
-          <div class="schedule-event">Elite Regional Championship</div>
-          <div class="schedule-tag">Regional Championship Event</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    .schedule-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(14, 36, 24, 0.08);
+    }
 
+    .schedule-card-top {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .schedule-event {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      color: var(--forest-dark);
+    }
+
+    .schedule-card-body {
+      padding: 14px 20px 18px;
+      background: #fafcfb;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .schedule-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--fairway);
+    }
+
+    .schedule-tag {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
   <!-- ================= RECRUIT / CONTACT SECTION ================= -->
   <section class="contact-section" id="contact">
     <div class="container">
