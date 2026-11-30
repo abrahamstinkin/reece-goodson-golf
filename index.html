@@ -9,20 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --forest-dark: #0b1d13;
-      --forest-mid: #143222;
-      --surface: #11281b;
-      --surface-hover: #163323;
+      --forest-dark: #0e2418;
+      --forest-mid: #163826;
       --fairway: #28a75b;
       --fairway-hover: #218f4d;
       --mint-light: #86efac;
-      --mint-pale: #dcfce7;
-      --mint-soft: rgba(40, 167, 91, 0.18);
-      --amber-soft: rgba(251, 191, 36, 0.16);
-      --amber-text: #fde68a;
-      --text-primary: #ffffff;
-      --text-secondary: #b7cfc0;
-      --border: rgba(134, 239, 172, 0.18);
+      --mint-soft: #ecfdf5;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --bg-page: #f4f7f5;
+      --surface: #ffffff;
+      --text-dark: #111827;
+      --text-muted: #5b6670;
+      --border: #e2e8e4;
       --radius: 14px;
     }
 
@@ -38,8 +37,8 @@
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--forest-dark);
-      color: var(--text-primary);
+      background-color: var(--bg-page);
+      color: var(--text-dark);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
@@ -50,16 +49,16 @@
       padding: 0 24px;
     }
 
-    /* ================= HERO & NAVIGATION ================= */
+    /* ================= HERO & NAVIGATION (DARK GREEN) ================= */
     .hero-wrapper {
       position: relative;
       background-color: var(--forest-dark);
       background-image:
         linear-gradient(
           95deg,
-          rgba(11, 29, 19, 0.84) 0%,
-          rgba(15, 39, 26, 0.64) 45%,
-          rgba(11, 29, 19, 0.88) 100%
+          rgba(12, 31, 21, 0.82) 0%,
+          rgba(15, 39, 26, 0.62) 45%,
+          rgba(12, 31, 21, 0.78) 100%
         ),
         url("hero-swing.jpg");
       background-size: cover;
@@ -69,7 +68,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
     }
 
     .navbar {
@@ -223,10 +221,10 @@
     }
 
     .key-numbers-card {
-      background: rgba(17, 40, 27, 0.68);
+      background: rgba(18, 46, 31, 0.62);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(134, 239, 172, 0.25);
+      border: 1px solid rgba(134, 239, 172, 0.24);
       border-radius: 16px;
       padding: 32px 36px;
     }
@@ -236,7 +234,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.68);
       margin-bottom: 22px;
     }
 
@@ -264,16 +262,16 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.68);
     }
 
     .card-divider {
       height: 1px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.14);
       margin: 24px 0;
     }
 
-    /* ================= SHARED SECTION STYLES ================= */
+    /* ================= LIGHT SECTION STYLES ================= */
     .section {
       padding: 64px 0;
     }
@@ -292,34 +290,34 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--mint-light);
+      color: var(--fairway);
       margin-bottom: 4px;
     }
 
     .section-title {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 2.35rem;
+      font-size: 2.3rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.01em;
       line-height: 1.05;
-      color: #ffffff;
+      color: var(--forest-dark);
     }
 
     .section-lead {
       max-width: 760px;
-      color: var(--mint-pale);
-      font-size: 1rem;
+      color: var(--text-muted);
+      font-size: 0.98rem;
       line-height: 1.6;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .sync-badge {
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--mint-light);
+      color: var(--forest-mid);
       background: var(--mint-soft);
-      border: 1px solid rgba(134, 239, 172, 0.3);
+      border: 1px solid #bbf7d0;
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -343,7 +341,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       margin-bottom: 8px;
     }
 
@@ -352,14 +350,14 @@
       font-size: 2.45rem;
       font-weight: 800;
       line-height: 1;
-      color: #ffffff;
+      color: var(--forest-dark);
       font-variant-numeric: tabular-nums;
     }
 
     .bento-unit {
       font-size: 1.1rem;
       font-weight: 700;
-      color: var(--mint-light);
+      color: var(--fairway);
       margin-left: 3px;
     }
 
@@ -381,7 +379,7 @@
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
-      background: #08150e;
+      background: var(--forest-dark);
     }
 
     .video-frame iframe,
@@ -401,9 +399,9 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      color: #ffffff;
+      color: rgba(255, 255, 255, 0.88);
       gap: 10px;
-      background: linear-gradient(135deg, #0d2216, #163826);
+      background: linear-gradient(135deg, var(--forest-dark), var(--forest-mid));
     }
 
     .play-ring {
@@ -421,7 +419,7 @@
 
     .video-placeholder span {
       font-size: 0.82rem;
-      color: var(--text-secondary);
+      color: rgba(255, 255, 255, 0.65);
     }
 
     .video-meta {
@@ -431,13 +429,13 @@
     .video-meta h4 {
       font-size: 1rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-dark);
       margin-bottom: 2px;
     }
 
     .video-meta p {
       font-size: 0.85rem;
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
 
     /* ================= TOURNAMENT RESULTS TABLE ================= */
@@ -456,7 +454,7 @@
     }
 
     thead {
-      background: #0e2217;
+      background: #f8faf9;
       border-bottom: 1px solid var(--border);
     }
 
@@ -466,7 +464,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--mint-light);
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
@@ -482,34 +480,34 @@
     }
 
     tbody tr:hover {
-      background-color: var(--surface-hover);
+      background-color: #f9fbfa;
     }
 
     .year-divider td {
-      background-color: #0e2217;
+      background-color: #eef3f0;
       font-family: "Barlow Condensed", sans-serif;
       font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--mint-light);
+      color: var(--forest-dark);
       padding: 10px 20px;
     }
 
     .date-cell {
       white-space: nowrap;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-weight: 500;
       width: 130px;
     }
 
     .tourney-name {
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-dark);
     }
 
     .yardage-cell {
       white-space: nowrap;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 0.88rem;
     }
 
@@ -525,14 +523,14 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      background: #f1f5f3;
+      color: var(--text-dark);
     }
 
     .score-chip.highlight {
       background: var(--mint-soft);
-      color: var(--mint-light);
-      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: var(--forest-mid);
+      border: 1px solid #bbf7d0;
     }
 
     .score-chip.upcoming {
@@ -543,7 +541,7 @@
     .status-msg {
       padding: 32px;
       text-align: center;
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
 
     /* ================= UPCOMING 2027 SCHEDULE ================= */
@@ -569,27 +567,30 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--mint-light);
+      color: var(--fairway);
     }
 
     .schedule-event {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-dark);
     }
 
     .schedule-tag {
       font-size: 0.85rem;
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
 
-    /* ================= RECRUIT / CONTACT SECTION ================= */
+    /* ================= RECRUIT / CONTACT SECTION (DARK GREEN) ================= */
     .contact-section {
-      background: #08160e;
-      border-top: 1px solid var(--border);
+      background: var(--forest-dark);
       color: #ffffff;
       padding: 72px 0;
       margin-top: 24px;
+    }
+
+    .contact-section .section-title {
+      color: #ffffff;
     }
 
     .contact-grid {
@@ -600,8 +601,8 @@
     }
 
     .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(134, 239, 172, 0.2);
       border-radius: var(--radius);
       padding: 26px;
       display: flex;
@@ -663,8 +664,7 @@
     }
 
     footer {
-      background: #06100a;
-      border-top: 1px solid var(--border);
+      background: #091810;
       color: rgba(255, 255, 255, 0.55);
       text-align: center;
       padding: 24px;
@@ -769,6 +769,7 @@
         background: transparent;
         padding: 0;
         font-size: 1.35rem;
+        color: var(--forest-dark);
       }
 
       td {
@@ -780,7 +781,7 @@
         grid-area: date;
         width: auto;
         font-size: 0.82rem;
-        color: var(--text-secondary);
+        color: var(--text-muted);
       }
 
       .result-cell {
@@ -793,12 +794,13 @@
         font-size: 1.02rem;
         line-height: 1.35;
         margin-top: 2px;
+        color: var(--text-dark);
       }
 
       .yardage-cell {
         grid-area: yardage;
         font-size: 0.82rem;
-        color: var(--text-secondary);
+        color: var(--text-muted);
       }
 
       .yardage-cell:empty {
@@ -859,7 +861,7 @@
 
     <div class="hero-content">
       <div>
-        <p class="hero-eyebrow">Class of 2029 · The Benjamin School | Palm Beach, FL</p>
+        <p class="hero-eyebrow">Class of 2029 | The Benjamin School | Palm Beach, FL</p>
         <h1 class="hero-title">Reece<br />Goodson</h1>
         <p class="hero-vitals">Lefty golfer &nbsp;·&nbsp; 6'1" &nbsp;·&nbsp; 180 pounds &nbsp;·&nbsp; 0.1 HI</p>
         <a href="#results" class="btn-primary">View Tournament Results &rarr;</a>
@@ -1050,7 +1052,7 @@
   <!-- ================= RECRUIT / CONTACT SECTION ================= -->
   <section class="contact-section" id="contact">
     <div class="container">
-      <div class="section-eyebrow">College Coach Inquiries</div>
+      <div class="section-eyebrow" style="color: var(--mint-light);">College Coach Inquiries</div>
       <h2 class="section-title">Recruit Reece Goodson</h2>
 
       <div class="contact-grid">
