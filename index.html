@@ -581,16 +581,17 @@
       color: var(--text-muted);
     }
 
-    /* ================= RECRUIT / CONTACT SECTION (DARK GREEN) ================= */
+    /* ================= RECRUIT / CONTACT SECTION (LIGHT) ================= */
     .contact-section {
-      background: var(--forest-dark);
-      color: #ffffff;
-      padding: 72px 0;
-      margin-top: 24px;
+      background: var(--bg-page);
+      border-top: 1px solid var(--border);
+      color: var(--text-dark);
+      padding: 64px 0 80px;
+      margin-top: 16px;
     }
 
     .contact-section .section-title {
-      color: #ffffff;
+      color: var(--forest-dark);
     }
 
     .contact-grid {
@@ -601,8 +602,8 @@
     }
 
     .contact-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(134, 239, 172, 0.2);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 26px;
       display: flex;
@@ -621,12 +622,12 @@
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      background: rgba(40, 167, 91, 0.16);
-      border: 1px solid rgba(134, 239, 172, 0.3);
+      background: var(--mint-soft);
+      border: 1px solid #bbf7d0;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--mint-light);
+      color: var(--forest-mid);
       flex-shrink: 0;
     }
 
@@ -635,7 +636,7 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--mint-light);
+      color: var(--fairway);
       margin-bottom: 2px;
     }
 
@@ -643,29 +644,29 @@
       font-size: 1.15rem;
       font-weight: 700;
       line-height: 1.2;
-      color: #ffffff;
+      color: var(--text-dark);
     }
 
     .contact-detail {
       font-size: 0.94rem;
-      color: rgba(255, 255, 255, 0.88);
+      color: var(--text-muted);
     }
 
     .contact-detail a {
-      color: #ffffff;
-      font-weight: 500;
+      color: var(--forest-dark);
+      font-weight: 600;
       text-decoration: underline;
-      text-decoration-color: rgba(134, 239, 172, 0.55);
+      text-decoration-color: var(--fairway);
       text-underline-offset: 3px;
     }
 
     .contact-detail a:hover {
-      color: var(--mint-light);
+      color: var(--fairway);
     }
 
     footer {
-      background: #091810;
-      color: rgba(255, 255, 255, 0.55);
+      background: var(--forest-dark);
+      color: rgba(255, 255, 255, 0.65);
       text-align: center;
       padding: 24px;
       font-size: 0.82rem;
@@ -1052,7 +1053,7 @@
   <!-- ================= RECRUIT / CONTACT SECTION ================= -->
   <section class="contact-section" id="contact">
     <div class="container">
-      <div class="section-eyebrow" style="color: var(--mint-light);">College Coach Inquiries</div>
+      <div class="section-eyebrow">College Coach Inquiries</div>
       <h2 class="section-title">Recruit Reece Goodson</h2>
 
       <div class="contact-grid">
