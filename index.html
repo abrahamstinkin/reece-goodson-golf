@@ -9,19 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --forest-dark: #0e2418;
-      --forest-mid: #163826;
+      --forest-dark: #0b1d13;
+      --forest-mid: #143222;
+      --surface: #11281b;
+      --surface-hover: #163323;
       --fairway: #28a75b;
       --fairway-hover: #218f4d;
       --mint-light: #86efac;
-      --mint-soft: #ecfdf5;
-      --amber-soft: #fef3c7;
-      --amber-text: #92400e;
-      --bg-page: #f4f7f5;
-      --surface: #ffffff;
-      --text-dark: #111827;
-      --text-muted: #5b6670;
-      --border: #e2e8e4;
+      --mint-pale: #dcfce7;
+      --mint-soft: rgba(40, 167, 91, 0.18);
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --amber-text: #fde68a;
+      --text-primary: #ffffff;
+      --text-secondary: #b7cfc0;
+      --border: rgba(134, 239, 172, 0.18);
       --radius: 14px;
     }
 
@@ -37,8 +38,8 @@
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-dark);
+      background-color: var(--forest-dark);
+      color: var(--text-primary);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
@@ -56,9 +57,9 @@
       background-image:
         linear-gradient(
           95deg,
-          rgba(12, 31, 21, 0.82) 0%,
-          rgba(15, 39, 26, 0.62) 45%,
-          rgba(12, 31, 21, 0.78) 100%
+          rgba(11, 29, 19, 0.84) 0%,
+          rgba(15, 39, 26, 0.64) 45%,
+          rgba(11, 29, 19, 0.88) 100%
         ),
         url("hero-swing.jpg");
       background-size: cover;
@@ -68,6 +69,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      border-bottom: 1px solid var(--border);
     }
 
     .navbar {
@@ -78,10 +80,10 @@
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      gap: 20px;
+      gap: 16px;
     }
 
-.brand {
+    .brand {
       display: flex;
       align-items: center;
       text-decoration: none;
@@ -173,6 +175,7 @@
       text-decoration: none;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
@@ -204,25 +207,26 @@
     .hero-title {
       font-family: "Barlow Condensed", sans-serif;
       font-weight: 800;
-      font-size: clamp(4.2rem, 8vw, 6.4rem);
+      font-size: clamp(3.8rem, 8vw, 6.4rem);
       line-height: 0.92;
       text-transform: uppercase;
       letter-spacing: -0.01em;
       margin-bottom: 20px;
+      color: #ffffff;
     }
 
     .hero-vitals {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: rgba(255, 255, 255, 0.9);
       margin-bottom: 32px;
       font-weight: 400;
     }
 
     .key-numbers-card {
-      background: rgba(18, 46, 31, 0.62);
+      background: rgba(17, 40, 27, 0.68);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(134, 239, 172, 0.24);
+      border: 1px solid rgba(134, 239, 172, 0.25);
       border-radius: 16px;
       padding: 32px 36px;
     }
@@ -232,7 +236,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.72);
       margin-bottom: 22px;
     }
 
@@ -260,18 +264,18 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.72);
     }
 
     .card-divider {
       height: 1px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       margin: 24px 0;
     }
 
     /* ================= SHARED SECTION STYLES ================= */
     .section {
-      padding: 68px 0;
+      padding: 64px 0;
     }
 
     .section-header {
@@ -288,33 +292,34 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--fairway);
+      color: var(--mint-light);
       margin-bottom: 4px;
     }
 
     .section-title {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.01em;
       line-height: 1.05;
-      color: var(--text-dark);
+      color: #ffffff;
     }
 
     .section-lead {
-      max-width: 740px;
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-top: 8px;
+      max-width: 760px;
+      color: var(--mint-pale);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-top: 10px;
     }
 
     .sync-badge {
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--forest-mid);
+      color: var(--mint-light);
       background: var(--mint-soft);
-      border: 1px solid #bbf7d0;
+      border: 1px solid rgba(134, 239, 172, 0.3);
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -322,15 +327,15 @@
     /* ================= LAUNCH MONITOR & PERFORMANCE BENTO ================= */
     .perf-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
     }
 
     .bento-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 24px;
+      padding: 20px 22px;
     }
 
     .bento-label {
@@ -338,23 +343,23 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       margin-bottom: 8px;
     }
 
     .bento-value {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 2.5rem;
+      font-size: 2.45rem;
       font-weight: 800;
       line-height: 1;
-      color: var(--forest-dark);
+      color: #ffffff;
       font-variant-numeric: tabular-nums;
     }
 
     .bento-unit {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--fairway);
+      color: var(--mint-light);
       margin-left: 3px;
     }
 
@@ -376,7 +381,7 @@
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
-      background: var(--forest-dark);
+      background: #08150e;
     }
 
     .video-frame iframe,
@@ -396,9 +401,9 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      color: rgba(255, 255, 255, 0.88);
+      color: #ffffff;
       gap: 10px;
-      background: linear-gradient(135deg, var(--forest-dark), var(--forest-mid));
+      background: linear-gradient(135deg, #0d2216, #163826);
     }
 
     .play-ring {
@@ -416,7 +421,7 @@
 
     .video-placeholder span {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.65);
+      color: var(--text-secondary);
     }
 
     .video-meta {
@@ -426,12 +431,13 @@
     .video-meta h4 {
       font-size: 1rem;
       font-weight: 700;
+      color: #ffffff;
       margin-bottom: 2px;
     }
 
     .video-meta p {
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     /* ================= TOURNAMENT RESULTS TABLE ================= */
@@ -442,10 +448,6 @@
       overflow: hidden;
     }
 
-    .table-scroll {
-      overflow-x: auto;
-    }
-
     table {
       width: 100%;
       border-collapse: collapse;
@@ -454,7 +456,7 @@
     }
 
     thead {
-      background: #f8faf9;
+      background: #0e2217;
       border-bottom: 1px solid var(--border);
     }
 
@@ -464,7 +466,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--mint-light);
       white-space: nowrap;
     }
 
@@ -480,34 +482,34 @@
     }
 
     tbody tr:hover {
-      background-color: #f9fbfa;
+      background-color: var(--surface-hover);
     }
 
     .year-divider td {
-      background-color: #eef3f0;
+      background-color: #0e2217;
       font-family: "Barlow Condensed", sans-serif;
       font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--forest-dark);
+      color: var(--mint-light);
       padding: 10px 20px;
     }
 
     .date-cell {
       white-space: nowrap;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-weight: 500;
       width: 130px;
     }
 
     .tourney-name {
       font-weight: 600;
-      color: var(--text-dark);
+      color: #ffffff;
     }
 
     .yardage-cell {
       white-space: nowrap;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-size: 0.88rem;
     }
 
@@ -523,14 +525,14 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      background: #f1f5f3;
-      color: var(--text-dark);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
     }
 
     .score-chip.highlight {
       background: var(--mint-soft);
-      color: var(--forest-mid);
-      border: 1px solid #bbf7d0;
+      color: var(--mint-light);
+      border: 1px solid rgba(134, 239, 172, 0.35);
     }
 
     .score-chip.upcoming {
@@ -541,7 +543,7 @@
     .status-msg {
       padding: 32px;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     /* ================= UPCOMING 2027 SCHEDULE ================= */
@@ -567,30 +569,27 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--fairway);
+      color: var(--mint-light);
     }
 
     .schedule-event {
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--text-dark);
+      color: #ffffff;
     }
 
     .schedule-tag {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
     }
 
     /* ================= RECRUIT / CONTACT SECTION ================= */
     .contact-section {
-      background: var(--forest-dark);
+      background: #08160e;
+      border-top: 1px solid var(--border);
       color: #ffffff;
       padding: 72px 0;
       margin-top: 24px;
-    }
-
-    .contact-section .section-title {
-      color: #ffffff;
     }
 
     .contact-grid {
@@ -601,8 +600,8 @@
     }
 
     .contact-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(134, 239, 172, 0.2);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 26px;
       display: flex;
@@ -643,11 +642,12 @@
       font-size: 1.15rem;
       font-weight: 700;
       line-height: 1.2;
+      color: #ffffff;
     }
 
     .contact-detail {
       font-size: 0.94rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .contact-detail a {
@@ -663,13 +663,15 @@
     }
 
     footer {
-      background: #091810;
+      background: #06100a;
+      border-top: 1px solid var(--border);
       color: rgba(255, 255, 255, 0.55);
       text-align: center;
       padding: 24px;
       font-size: 0.82rem;
     }
 
+    /* ================= MOBILE RESPONSIVE LAYOUT ================= */
     @media (max-width: 860px) {
       .hero-content,
       .video-grid {
@@ -686,6 +688,121 @@
 
       .hero-content {
         padding: 24px 20px 48px;
+        gap: 32px;
+      }
+
+      .key-numbers-card {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .perf-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .bento-card {
+        padding: 16px 18px;
+      }
+
+      .bento-value {
+        font-size: 2.1rem;
+      }
+
+      /* Transform Tournament Table into Stacked Mobile Cards */
+      .table-card {
+        background: transparent;
+        border: none;
+        overflow: visible;
+      }
+
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "date result"
+          "name name"
+          "yardage yardage";
+        gap: 6px 12px;
+        align-items: center;
+      }
+
+      tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      tbody tr.year-divider {
+        display: block;
+        background: transparent;
+        border: none;
+        padding: 14px 4px 6px;
+        margin-bottom: 4px;
+      }
+
+      tbody tr.year-divider td {
+        background: transparent;
+        padding: 0;
+        font-size: 1.35rem;
+      }
+
+      td {
+        padding: 0;
+        border: none;
+      }
+
+      .date-cell {
+        grid-area: date;
+        width: auto;
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+      }
+
+      .result-cell {
+        grid-area: result;
+        text-align: right;
+      }
+
+      .tourney-name {
+        grid-area: name;
+        font-size: 1.02rem;
+        line-height: 1.35;
+        margin-top: 2px;
+      }
+
+      .yardage-cell {
+        grid-area: yardage;
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+      }
+
+      .yardage-cell:empty {
+        display: none;
       }
     }
   </style>
@@ -694,7 +811,7 @@
 
   <!-- ================= HERO SECTION ================= -->
   <header class="hero-wrapper" id="home">
-<nav class="navbar">
+    <nav class="navbar">
       <a href="#home" class="brand">
         <svg class="brand-mark" width="54" height="42" viewBox="0 0 64 48" fill="none" aria-hidden="true">
           <defs>
@@ -704,11 +821,8 @@
               <stop offset="100%" stop-color="#7ca38c" />
             </radialGradient>
           </defs>
-          <!-- Tapered white flight swoosh -->
           <path d="M11 29 C16 12, 34 4, 59 5 C37 8, 22 16, 17 31 Z" fill="#ffffff" />
-          <!-- Shaded golf ball -->
           <circle cx="13" cy="33" r="9.5" fill="url(#golfBallShade)" />
-          <!-- Subtle dimple texture -->
           <g fill="#6b947c" opacity="0.45">
             <circle cx="10.5" cy="29.5" r="0.65" />
             <circle cx="13.5" cy="29" r="0.65" />
@@ -737,6 +851,7 @@
           <li><a href="#video">Swing Video</a></li>
           <li><a href="#results">Results</a></li>
           <li><a href="#schedule">2027 Schedule</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
         <a href="#contact" class="btn-primary">Contact Me</a>
       </div>
@@ -746,7 +861,7 @@
       <div>
         <p class="hero-eyebrow">Class of 2029 · The Benjamin School | Palm Beach, FL</p>
         <h1 class="hero-title">Reece<br />Goodson</h1>
-        <p class="hero-vitals">Lefty golfer &nbsp;·&nbsp; 6'1" &nbsp;·&nbsp; 180 pounds &nbsp;·&nbsp; +0.1 / 0.1 HI</p>
+        <p class="hero-vitals">Lefty golfer &nbsp;·&nbsp; 6'1" &nbsp;·&nbsp; 180 pounds &nbsp;·&nbsp; 0.1 HI</p>
         <a href="#results" class="btn-primary">View Tournament Results &rarr;</a>
       </div>
 
@@ -773,13 +888,13 @@
 
         <div class="card-divider"></div>
 
-        <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+        <div class="hero-metrics-grid">
           <div>
             <div class="metric-val highlight">4.1</div>
             <div class="metric-lbl">GPA</div>
           </div>
-          <div style="text-align:right;">
-            <div class="metric-val" style="font-size:2rem;">182 <span style="font-size:1.1rem;">MPH</span></div>
+          <div>
+            <div class="metric-val">182 <span style="font-size:1.3rem;">MPH</span></div>
             <div class="metric-lbl">Ball Speed</div>
           </div>
         </div>
@@ -887,23 +1002,21 @@
       </div>
 
       <div class="table-card">
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Tournament</th>
-                <th>Yardage</th>
-                <th style="text-align:right;">Scores / Finish</th>
-              </tr>
-            </thead>
-            <tbody id="tournament-tbody">
-              <tr>
-                <td colspan="4" class="status-msg">Loading tournament results...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Tournament</th>
+              <th>Yardage</th>
+              <th style="text-align:right;">Scores / Finish</th>
+            </tr>
+          </thead>
+          <tbody id="tournament-tbody">
+            <tr>
+              <td colspan="4" class="status-msg">Loading tournament results...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -937,7 +1050,7 @@
   <!-- ================= RECRUIT / CONTACT SECTION ================= -->
   <section class="contact-section" id="contact">
     <div class="container">
-      <div class="section-eyebrow" style="color: var(--mint-light);">College Coach Inquiries</div>
+      <div class="section-eyebrow">College Coach Inquiries</div>
       <h2 class="section-title">Recruit Reece Goodson</h2>
 
       <div class="contact-grid">
