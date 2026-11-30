@@ -1045,7 +1045,7 @@
     &copy; 2026 Reece Goodson Golf &middot; Class of 2029 Recruiting Profile
   </footer>
 
-  <!-- ================= TOURNAMENT DATA & GOOGLE SHEET SYNC ================= -->
+ <!-- ================= TOURNAMENT DATA & GOOGLE SHEET SYNC ================= -->
   <script>
     // Optional Phase 2: Paste Renee's published Google Sheet CSV URL between the quotes below.
     // Leave blank to display the built-in 2025–2026 tournament log below.
@@ -1053,23 +1053,23 @@
 
     const TOURNAMENT_CSV = `Year,Date,Tournament,Yardage,Result
 2026,Dec. 27-30,Donald Ross Junior Championship at Pinehurst,,Coming Up
-2026,Dec. 21-23,First Tee Miami Doral Junior Classic,,Coming Up
-2026,Nov. 27-29,The Junior Tour Thanksgiving Championship at Cabot,,"75-74, 8th place"
-2026,Oct. 24-25,HJT Orlando Fall Junior Open at Eagle Creek,6857 yards,"79-74, T23"
-2026,Sept. 26-27,JGNC Florida Regional Final at Mission Inn,6700 yards,"80-76, T20"
+2026,Dec. 21-23,2026 First Tee Miami Doral Junior Classic,,Coming Up
+2026,Nov. 27-29,The Junior Tour Thanksgiving Championship at Cabot,,"75-74, 8th Place"
+2026,Oct. 24-25,HJT Orlando Fall Junior Open at Eagle Creek,6857 yards,"79-74, 23rd Place (tied)"
+2026,Sept. 26-27,JGNC Florida Regional Final at Mission Inn,6700 yards,"80-76, 20th Place (tied)"
 2026,Sept. 5-7,SFPGA Jim McClean Labor Day Classic at PGA National,6760 yards,78-77-83
-2026,July 20-23,FJT Junior Match Play,6902 yards,"80-76, T15"
+2026,July 20-23,FJT Junior Match Play,6902 yards,"80-76, 15th Place (tied)"
 2026,June 6-7,SFPGA Medalist Tour at PGA National,6742 yards,77-82
 2026,June 1-4,AJGA Junior All-Star at Fleming Island,6662 yards,71-76-76-79
-2026,May 25-28,AJGA Punta Gorda at Aileron Golf Club,6850 yards,"79-77-78, T15"
+2026,May 25-28,AJGA Punta Gorda at Aileron Golf Club,6850 yards,"79-77-78, 15th Place (tied)"
 2026,April 4-5,HJGT PGA National Spring Junior Open,6742 yards,84-78
-2026,March 14-15,"Georgia Southern Junior Classic, PGA Junior Tour",6700 yards,"76-79, T17"
-2026,March 7-8,"FJT Rockledge Open, (13-15)",6398 yards,"73-76, T5"
+2026,March 14-15,"Georgia Southern Junior Classic, PGA Junior Tour",6700 yards,"76-79, 17th Place (tied)"
+2026,March 7-8,"FJT Rockledge Open, (13-15)",6398 yards,"73-76, 5th Place (tied)"
 2026,Feb. 7-8,"SFPGA Medalist Tour, Links of Boynton Beach",6308 yards,82-82
-2026,Jan. 24-25,FJT Hawkstone Junior Open (13-15),6349 yards,"75-78, T25"
-2025,Dec. 29-30,"Donald Ross Junior Championship, Pinehurst",5883 yards,"76-77, T21"
-2025,Dec. 18-19,2025 First Tee Miami Doral Junior Classic,6383 yards,"73-74-77, T14"
-2025,Nov. 8-9,HJT Saddlebrook Winter Junior Open,6480 yards,"73-79, 1st"`;
+2026,Jan. 24-25,FJT Hawkstone Junior Open (13-15),6349 yards,"75-78, 25th Place (tied)"
+2025,Dec. 29-30,"Donald Ross Junior Championship, Pinehurst",5883 yards,"76-77, 21st Place (tied)"
+2025,Dec. 18-19,2025 First Tee Miami Doral Junior Classic,6383 yards,"73-74-77, 14th Place (tied)"
+2025,Nov. 8-9,HJT Saddlebrook Winter Junior Open,6480 yards,"73-79, 1st Place"`;
 
     function parseCSV(text) {
       const rows = [];
@@ -1127,10 +1127,59 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getBadgeClass(resultText) {
-      const lower = String(resultText).toLowerCase();
+    function formatDateDisplay(dateText) {
+      const months = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+      const text = String(dateText ?? "").trim();
+
+      // Convert numeric ranges like "12/21 - 23" or "12/21-12/23" into "Dec. 21-23"
+      const rangeMatch = text.match(/^(\d{1,2})\/(\d{1,2})\s*[-–]\s*(?:(\d{1,2})\/)?(\d{1,2})$/);
+      if (rangeMatch) {
+        const startMonth = months[parseInt(rangeMatch[1], 10) - 1];
+        const startDay = parseInt(rangeMatch[2], 10);
+        const endMonthIdx = rangeMatch[3] ? parseInt(rangeMatch[3], 10) - 1 : null;
+        const endDay = parseInt(rangeMatch[4], 10);
+        if (startMonth) {
+          if (endMonthIdx !== null && months[endMonthIdx] && months[endMonthIdx] !== startMonth) {
+            return `${startMonth} ${startDay}-${months[endMonthIdx]} ${endDay}`;
+          }
+          return `${startMonth} ${startDay}-${endDay}`;
+        }
+      }
+
+      // Convert single numeric dates like "5/12" into "May 12"
+      const singleMatch = text.match(/^(\d{1,2})\/(\d{1,2})$/);
+      if (singleMatch) {
+        const month = months[parseInt(singleMatch[1], 10) - 1];
+        const day = parseInt(singleMatch[2], 10);
+        if (month) return `${month} ${day}`;
+      }
+
+      return text;
+    }
+
+    function getOrdinal(n) {
+      const num = parseInt(n, 10);
+      const mod100 = num % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+      switch (num % 10) {
+        case 1: return `${num}st`;
+        case 2: return `${num}nd`;
+        case 3: return `${num}rd`;
+        default: return `${num}th`;
+      }
+    }
+
+    function formatResultDisplay(resultText) {
+      let text = String(resultText ?? "").trim();
+      text = text.replace(/\bT(\d+)\b/gi, (_, num) => `${getOrdinal(num)} Place (tied)`);
+      text = text.replace(/\b(\d+(?:st|nd|rd|th))(?:\s+place)?\b(?!\s+Place)/gi, (_, ord) => `${ord.toLowerCase()} Place`);
+      return text;
+    }
+
+    function getBadgeClass(formattedResult) {
+      const lower = formattedResult.toLowerCase();
       if (lower.includes("coming up")) return "score-chip upcoming";
-      if (/\b(?:1st|2nd|3rd|[4-9]th|10th|t(?:[1-9]|10))\b/i.test(resultText)) {
+      if (/\b(?:1st|2nd|3rd|[4-9]th|10th)\s+place\b/i.test(formattedResult)) {
         return "score-chip highlight";
       }
       return "score-chip";
@@ -1162,10 +1211,10 @@
 
       dataRows.forEach(r => {
         const year = idx.year >= 0 ? (r[idx.year] || "") : "";
-        const date = r[idx.date] || "";
+        const formattedDate = formatDateDisplay(r[idx.date] || "");
         const tournament = r[idx.tournament] || "";
         const yardage = r[idx.yardage] || "";
-        const result = r[idx.result] || "";
+        const formattedResult = formatResultDisplay(r[idx.result] || "");
 
         if (year && year !== lastYear) {
           lastYear = year;
@@ -1176,11 +1225,11 @@
 
         html.push(`
           <tr>
-            <td class="date-cell">${escapeHTML(date)}</td>
+            <td class="date-cell">${escapeHTML(formattedDate)}</td>
             <td class="tourney-name">${escapeHTML(tournament)}</td>
             <td class="yardage-cell">${escapeHTML(yardage)}</td>
             <td class="result-cell">
-              <span class="${getBadgeClass(result)}">${escapeHTML(result)}</span>
+              <span class="${getBadgeClass(formattedResult)}">${escapeHTML(formattedResult)}</span>
             </td>
           </tr>
         `);
