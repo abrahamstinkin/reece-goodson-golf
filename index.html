@@ -1304,10 +1304,10 @@ Elite Regional Championship,May 12,Regional Championship Event`;
       const headers = rows[0].map(h => h.toLowerCase());
       const dataRows = rows.slice(1);
 
-      const idx = {
+     const idx = {
         tournament: headers.findIndex(h => h.includes("tournament") || h.includes("event") || h.includes("name")),
         date: headers.findIndex(h => h.includes("date")),
-        tour: headers.findIndex(h => h.includes("tour") || h.includes("tag") || h.includes("series"))
+        tour: headers.findIndex(h => h === "tour" || h.includes("tag") || h.includes("series"))
       };
 
       const cards = [];
