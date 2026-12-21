@@ -179,39 +179,86 @@
       margin-top: 2px;
     }
 
-    /* ================= FORMS & INPUTS ================= */
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    /* ================= ACCORDION / COLLAPSIBLE SECTIONS ================= */
+    .card.is-accordion {
+      padding: 0;
+      overflow: hidden;
     }
 
-    .field label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      background-color: var(--surface);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease;
+    }
+
+    .accordion-header:hover {
+      background-color: #fafcfb;
+    }
+
+    .accordion-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .accordion-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .accordion-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .card.is-accordion.is-open .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--fairway);
+    }
+
+    .card.is-accordion.is-open .accordion-header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 20px 24px 22px;
+    }
+
+    .card.is-accordion.is-open .accordion-body {
+      display: block;
+    }
+
+    .body-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .body-hint {
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    .input {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text-dark);
-      background-color: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input:focus {
-      outline: none;
-      border-color: var(--fairway);
-      box-shadow: 0 0 0 3px rgba(40, 167, 91, 0.14);
-    }
-
+    /* ================= FORMS, INPUTS & LIVE PREVIEW ================= */
     .form-grid {
       display: flex;
       flex-direction: column;
@@ -221,13 +268,114 @@
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
     }
 
     .row-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--fairway);
+      box-shadow: 0 0 0 3px rgba(40, 167, 91, 0.14);
+    }
+
+    .select-input {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b6670' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .input-with-suffix {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-with-suffix:focus-within {
+      border-color: var(--fairway);
+      box-shadow: 0 0 0 3px rgba(40, 167, 91, 0.14);
+    }
+
+    .input-with-suffix .input {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .input-suffix {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      background-color: #f4f7f5;
+      border-left: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .input-browse-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 12px;
+      background-color: #f4f7f5;
+      border: none;
+      border-left: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .input-browse-btn:hover {
+      background-color: var(--mint-soft);
+      color: var(--fairway-hover);
     }
 
     .rounds-grid {
@@ -240,64 +388,55 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .finish-controls {
       display: flex;
       align-items: flex-end;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .checkbox-tile {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 39px;
-      padding: 0 12px;
+      gap: 8px;
+      padding: 9px 14px;
+      background-color: #f8faf9;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background-color: #f8faf9;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-dark);
       cursor: pointer;
       user-select: none;
+      height: 40px;
     }
 
-    .checkbox-tile input {
+    .checkbox-tile input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
       accent-color: var(--fairway);
-      width: 15px;
-      height: 15px;
+      cursor: pointer;
     }
 
-    .inline-preview {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* ================= LIVE TABLE ROW PREVIEW ================= */
     .live-preview-box {
-      background-color: #f8faf9;
-      border: 1px dashed #b8c9be;
+      background-color: #f4f7f5;
+      border: 1px dashed #c8d6cd;
       border-radius: 10px;
       padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      margin-top: 2px;
     }
 
     .live-preview-label {
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--fairway);
+      margin-bottom: 8px;
     }
 
     .live-preview-table-wrap {
@@ -307,56 +446,13 @@
       overflow: hidden;
     }
 
-    .live-preview-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.88rem;
-    }
-
-    .live-preview-table thead {
-      background-color: #f8faf9;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .live-preview-table th {
-      padding: 8px 14px;
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .live-preview-table td {
-      padding: 12px 14px;
-      border-bottom: none;
-      vertical-align: middle;
+    .live-preview-table tbody tr:hover {
+      background-color: #ffffff;
     }
 
     .is-placeholder {
       color: #9ca3af !important;
-      font-weight: 400 !important;
-      font-style: italic;
-    }
-
-    .input-with-suffix {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-with-suffix .input {
-      padding-right: 54px;
-    }
-
-    .input-suffix {
-      position: absolute;
-      right: 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      pointer-events: none;
+      font-weight: 500 !important;
     }
 
     /* ================= BUTTONS ================= */
@@ -366,14 +462,20 @@
       justify-content: center;
       gap: 6px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 8px;
       border: 1px solid transparent;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-sm {
+      font-size: 0.78rem;
+      padding: 7px 12px;
+      border-radius: 7px;
     }
 
     .btn-primary {
@@ -383,80 +485,49 @@
 
     .btn-primary:hover {
       background-color: var(--fairway-hover);
+      transform: translateY(-1px);
     }
 
     .btn-outline {
-      background-color: var(--surface);
+      background-color: #ffffff;
       border-color: var(--border);
       color: var(--text-dark);
     }
 
     .btn-outline:hover {
-      border-color: #cbd5cf;
-      background-color: #f9fbfa;
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      border-radius: 7px;
-    }
-
-    .btn-link {
-      background: transparent;
-      border: none;
-      color: var(--fairway);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 0;
-    }
-
-    .btn-link:hover {
-      text-decoration: underline;
-    }
-
-    .btn-danger-soft {
-      background-color: var(--danger-soft);
-      border-color: #fecaca;
-      color: var(--danger);
-    }
-
-    .btn-danger-soft:hover {
-      background-color: #fee2e2;
+      background-color: #f8faf9;
+      border-color: #c5d1c9;
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--surface);
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      background-color: #ffffff;
       color: var(--text-muted);
       cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .icon-btn:hover {
-      color: var(--text-dark);
-      border-color: #cbd5cf;
+      background-color: #f4f7f5;
+      color: var(--forest-dark);
     }
 
     .icon-btn.danger:hover {
-      color: var(--danger);
-      border-color: #fecaca;
       background-color: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
     }
 
     /* ================= KEY NUMBERS (SIMPLE 2-COL ROWS) ================= */
     .stats-header-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 34px;
+      grid-template-columns: 1fr 1fr 148px;
       gap: 10px;
       padding: 0 2px 6px;
       font-size: 0.7rem;
@@ -474,13 +545,72 @@
 
     .stat-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 34px;
+      grid-template-columns: 1fr 1fr 148px;
       gap: 10px;
       align-items: center;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #fafcfb;
+    }
+
+    .stat-row.is-editing {
+      background-color: #ffffff;
+      border-color: var(--fairway);
+      box-shadow: 0 0 0 3px rgba(40, 167, 91, 0.1);
+    }
+
+    .stat-locked-text {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      padding: 6px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-locked-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      padding: 6px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-row-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .stat-save-btn {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: none;
+      background-color: var(--fairway);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .stat-save-btn:hover {
+      background-color: var(--fairway-hover);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
     }
 
     .stat-row .input {
-      padding: 8px 10px;
+      padding: 7px 10px;
       font-size: 0.88rem;
     }
 
@@ -497,8 +627,8 @@
       gap: 10px;
     }
 
-    /* ================= UPCOMING EVENTS (COMPACT LIST) ================= */
-    .upcoming-list {
+    /* ================= SWING VIDEOS LIST ================= */
+    .video-list {
       display: flex;
       flex-direction: column;
       border: 1px solid var(--border);
@@ -507,7 +637,7 @@
       margin-bottom: 14px;
     }
 
-    .upcoming-row {
+    .video-item-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -518,30 +648,31 @@
       flex-wrap: wrap;
     }
 
-    .upcoming-row:last-child {
+    .video-item-row:last-child {
       border-bottom: none;
     }
 
-    .upcoming-info {
+    .video-item-info {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
       min-width: 0;
     }
 
-    .upcoming-name {
+    .video-item-title {
       font-weight: 700;
       font-size: 0.92rem;
       color: var(--forest-dark);
     }
 
-    .upcoming-meta {
+    .video-item-desc {
       font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    .upcoming-date {
+    .video-item-src {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
       color: var(--fairway);
       font-weight: 600;
     }
@@ -936,6 +1067,70 @@
       line-height: 1.05;
     }
 
+    .pv-video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .preview-frame.is-mobile .pv-video-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pv-video-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .pv-video-stage {
+      background: linear-gradient(135deg, #0e2418 0%, #1b432d 100%);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .pv-video-play {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(40, 167, 91, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .pv-video-src {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--mint-light);
+      word-break: break-all;
+    }
+
+    .pv-video-meta {
+      padding: 12px 15px;
+    }
+
+    .pv-video-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 2px;
+    }
+
+    .pv-video-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     .pv-schedule-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -1198,182 +1393,270 @@
 
   <main class="workspace">
 
-    <!-- ================= 1. UPDATE PAST TOURNAMENT ================= -->
-    <section class="card card-featured" id="section-update">
-      <div class="section-head">
-        <div>
-          <h1 class="section-title">Update Past Tournament</h1>
+    <!-- ================= 1. ENTER TOURNAMENT RESULTS ================= -->
+    <section class="card card-featured is-accordion is-open" id="section-update">
+      <button type="button" class="accordion-header" onclick="toggleSection('section-update')" aria-expanded="true">
+        <div class="accordion-head-left">
+          <h1 class="section-title">Enter Tournament Results</h1>
           <p class="section-sub">Enter final scores for an event or add a new tournament result.</p>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="cancel-edit-btn" style="display:none;" onclick="resetResultForm()">Cancel Edit</button>
-      </div>
+        <div class="accordion-head-right">
+          <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </button>
 
-      <form class="form-grid" id="result-form" onsubmit="handleSaveResult(event)">
-        <div class="row-2">
-          <div class="field">
-            <label for="res-name">Tournament Name</label>
-            <input class="input" id="res-name" type="text" list="upcoming-datalist" placeholder="Select coming up or type new..." required oninput="updateResultPreview()" />
-            <datalist id="upcoming-datalist"></datalist>
+      <div class="accordion-body">
+        <div class="body-toolbar" id="edit-banner" style="display:none; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" id="cancel-edit-btn" onclick="resetResultForm()">Cancel Edit</button>
+        </div>
+
+        <form class="form-grid" id="result-form" onsubmit="handleSaveResult(event)">
+          <div class="field" id="res-upcoming-wrap">
+            <label for="res-upcoming-select">Quick-Fill Upcoming Event (Optional)</label>
+            <select class="input select-input" id="res-upcoming-select" onchange="selectUpcomingForResult(this.value)">
+              <option value="">Select an upcoming event...</option>
+            </select>
           </div>
-          <div class="field">
-            <label for="res-yardage">Yardage (Optional)</label>
-            <div class="input-with-suffix">
-              <input class="input" id="res-yardage" type="number" min="4000" max="8500" placeholder="e.g. 6850" oninput="updateResultPreview()" />
-              <span class="input-suffix">yards</span>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="res-name">Tournament Name</label>
+              <input class="input" id="res-name" type="text" list="upcoming-datalist" placeholder="Type tournament name..." required oninput="updateResultPreview()" />
+              <datalist id="upcoming-datalist"></datalist>
+            </div>
+            <div class="field">
+              <label for="res-yardage">Yardage (Optional)</label>
+              <div class="input-with-suffix">
+                <input class="input" id="res-yardage" type="number" min="4000" max="8500" placeholder="e.g. 6850" oninput="updateResultPreview()" />
+                <span class="input-suffix">yards</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="row-2">
-          <div class="field">
-            <label for="res-start">Start Date</label>
-            <input class="input" id="res-start" type="date" required oninput="updateResultPreview()" />
-          </div>
-          <div class="field">
-            <label for="res-end">End Date (Optional)</label>
-            <input class="input" id="res-end" type="date" oninput="updateResultPreview()" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Round Scores (Leave blank for "Coming Up")</label>
-          <div class="rounds-grid">
-            <input class="input" id="res-r1" type="number" min="55" max="130" placeholder="R1" oninput="updateResultPreview()" />
-            <input class="input" id="res-r2" type="number" min="55" max="130" placeholder="R2" oninput="updateResultPreview()" />
-            <input class="input" id="res-r3" type="number" min="55" max="130" placeholder="R3" oninput="updateResultPreview()" />
-            <input class="input" id="res-r4" type="number" min="55" max="130" placeholder="R4" oninput="updateResultPreview()" />
-          </div>
-        </div>
-
-        <div class="finish-row">
-          <div class="finish-controls">
-            <div class="field" style="width:120px;">
-              <label for="res-place">Finish Place</label>
-              <input class="input" id="res-place" type="number" min="1" max="300" placeholder="e.g. 8" oninput="updateResultPreview()" />
+          <div class="row-2">
+            <div class="field">
+              <label for="res-start">Start Date</label>
+              <input class="input" id="res-start" type="date" required oninput="updateResultPreview()" />
             </div>
-            <label class="checkbox-tile" for="res-tied">
-              <input id="res-tied" type="checkbox" onchange="updateResultPreview()" />
-              Tied
-            </label>
+            <div class="field">
+              <label for="res-end">End Date (Optional)</label>
+              <input class="input" id="res-end" type="date" oninput="updateResultPreview()" />
+            </div>
           </div>
-        </div>
 
-        <!-- Live Table Row Preview -->
-        <div class="live-preview-box" aria-live="polite">
-          <div class="live-preview-label">Live Preview — How this will appear on the site</div>
-          <div class="live-preview-table-wrap">
-            <table class="live-preview-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Tournament</th>
-                  <th>Yardage</th>
-                  <th style="text-align:right;">Scores / Finish</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="date-cell is-placeholder" id="prev-date">Date</td>
-                  <td class="tourney-cell is-placeholder" id="prev-name">Tournament Name</td>
-                  <td class="yardage-cell" id="prev-yardage"></td>
-                  <td class="result-cell" style="text-align:right;">
-                    <span class="score-chip upcoming" id="res-preview-badge">Coming Up</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="field">
+            <label>Round Scores (Leave blank for "Coming Up")</label>
+            <div class="rounds-grid">
+              <input class="input" id="res-r1" type="number" min="55" max="130" placeholder="R1" oninput="updateResultPreview()" />
+              <input class="input" id="res-r2" type="number" min="55" max="130" placeholder="R2" oninput="updateResultPreview()" />
+              <input class="input" id="res-r3" type="number" min="55" max="130" placeholder="R3" oninput="updateResultPreview()" />
+              <input class="input" id="res-r4" type="number" min="55" max="130" placeholder="R4" oninput="updateResultPreview()" />
+            </div>
           </div>
-        </div>
 
-        <div style="display:flex; justify-content:flex-end;">
-          <button type="submit" class="btn btn-primary" id="res-submit-btn">Save Result</button>
-        </div>
-      </form>
-    </section>
+          <div class="finish-row">
+            <div class="finish-controls">
+              <div class="field" style="width:120px;">
+                <label for="res-place">Finish Place</label>
+                <input class="input" id="res-place" type="number" min="1" max="300" placeholder="e.g. 8" oninput="updateResultPreview()" />
+              </div>
+              <label class="checkbox-tile" for="res-tied">
+                <input id="res-tied" type="checkbox" onchange="updateResultPreview()" />
+                Tied
+              </label>
+            </div>
+          </div>
 
-    <!-- ================= 2. KEY NUMBERS (HERO STATS) ================= -->
-    <section class="card" id="section-stats">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Key Numbers (Hero Stats)</h2>
-          <p class="section-sub">Edit any stat title or value directly. Changes save automatically.</p>
-        </div>
-      </div>
+          <!-- Live Table Row Preview -->
+          <div class="live-preview-box" aria-live="polite">
+            <div class="live-preview-label">Live Preview — How this will appear on the site</div>
+            <div class="live-preview-table-wrap">
+              <table class="live-preview-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Tournament</th>
+                    <th>Yardage</th>
+                    <th style="text-align:right;">Scores / Finish</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="date-cell is-placeholder" id="prev-date">Date</td>
+                    <td class="tourney-cell is-placeholder" id="prev-name">Tournament Name</td>
+                    <td class="yardage-cell" id="prev-yardage"></td>
+                    <td class="result-cell" style="text-align:right;">
+                      <span class="score-chip upcoming" id="res-preview-badge">Coming Up</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-      <div class="stats-header-row">
-        <span>Stat Title</span>
-        <span>Metric / Value</span>
-        <span></span>
-      </div>
-      <div class="stats-list" id="stats-list"></div>
-
-      <div class="stats-footer">
-        <button type="button" class="btn btn-outline btn-sm" onclick="addStatRow()">+ Add Stat Row</button>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary" id="res-submit-btn">Save Result</button>
+          </div>
+        </form>
       </div>
     </section>
 
-    <!-- ================= 3. UPCOMING EVENTS ================= -->
-    <section class="card" id="section-upcoming">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Upcoming Events</h2>
+    <!-- ================= 2. KEY NUMBERS / HERO STATS ================= -->
+    <section class="card is-accordion" id="section-stats">
+      <button type="button" class="accordion-header" onclick="toggleSection('section-stats')" aria-expanded="false">
+        <div class="accordion-head-left">
+          <h2 class="section-title">Key Numbers / Hero Stats</h2>
+          <p class="section-sub">Edit or reorder metrics with the Up/Down arrows. Changes save automatically.</p>
+        </div>
+        <div class="accordion-head-right">
+          <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </button>
+
+      <div class="accordion-body">
+        <div class="stats-header-row">
+          <span>Stat Title</span>
+          <span>Metric / Value</span>
+          <span style="text-align:right;">Order</span>
+        </div>
+        <div class="stats-list" id="stats-list"></div>
+
+        <div class="stats-footer">
+          <button type="button" class="btn btn-outline btn-sm" onclick="addStatRow()">+ Add Stat Row</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SWING VIDEOS ================= -->
+    <section class="card is-accordion" id="section-videos">
+      <button type="button" class="accordion-header" onclick="toggleSection('section-videos')" aria-expanded="false">
+        <div class="accordion-head-left">
+          <h2 class="section-title">Swing Videos</h2>
+          <p class="section-sub">Add or remove swing video clips displayed on the recruiting page.</p>
+        </div>
+        <div class="accordion-head-right">
+          <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </button>
+
+      <div class="accordion-body">
+        <div class="video-list" id="video-list"></div>
+
+        <form class="add-upcoming-box" onsubmit="handleAddVideo(event)">
+          <div class="row-2">
+            <div class="field">
+              <label for="vid-title">Video Title</label>
+              <input class="input" id="vid-title" type="text" placeholder="e.g. Swing Clip 3 — Driver Down-the-Line" required />
+            </div>
+            <div class="field">
+              <label for="vid-src">Video File / URL</label>
+              <div class="input-with-suffix">
+                <input class="input" id="vid-src" type="text" placeholder="e.g. IMG_7001.MOV or YouTube link" required />
+                <button type="button" class="input-browse-btn" onclick="document.getElementById('vid-file-picker').click()" title="Choose video from device">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  Browse
+                </button>
+              </div>
+              <input type="file" id="vid-file-picker" accept="video/*" style="display:none;" onchange="handleVideoFileSelect(this, 'vid-src')" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="vid-desc">Description / Subtitle</label>
+            <input class="input" id="vid-desc" type="text" placeholder="e.g. Slow-motion face-on sequence" />
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary btn-sm">+ Add Video</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= 4. UPCOMING 2027 EVENTS ================= -->
+    <section class="card is-accordion" id="section-upcoming">
+      <button type="button" class="accordion-header" onclick="toggleSection('section-upcoming')" aria-expanded="false">
+        <div class="accordion-head-left">
+          <h2 class="section-title">Upcoming 2027 Events</h2>
           <p class="section-sub">Click "Enter Score" after a tournament to move it into your results.</p>
         </div>
+        <div class="accordion-head-right">
+          <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </button>
+
+      <div class="accordion-body">
+        <div class="upcoming-list" id="upcoming-list"></div>
+
+        <form class="add-upcoming-box" onsubmit="handleAddUpcoming(event)">
+          <div class="row-2">
+            <div class="field">
+              <label for="up-name">Tournament Name</label>
+              <input class="input" id="up-name" type="text" placeholder="e.g. AJGA Junior All-Star" required />
+            </div>
+            <div class="field">
+              <label for="up-tour">Tour</label>
+              <input class="input" id="up-tour" type="text" placeholder="e.g. Florida Junior Tour" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="up-start">Start Date</label>
+              <input class="input" id="up-start" type="date" required />
+            </div>
+            <div class="field">
+              <label for="up-end">End Date (Optional)</label>
+              <input class="input" id="up-end" type="date" />
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="up-cancel-btn" style="display:none;" onclick="resetUpcomingForm()">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="up-submit-btn">+ Add Upcoming Event</button>
+          </div>
+        </form>
       </div>
-
-      <div class="upcoming-list" id="upcoming-list"></div>
-
-      <form class="add-upcoming-box" onsubmit="handleAddUpcoming(event)">
-        <div class="row-2">
-          <div class="field">
-            <label for="up-name">Tournament Name</label>
-            <input class="input" id="up-name" type="text" placeholder="e.g. AJGA Junior All-Star" required />
-          </div>
-          <div class="field">
-            <label for="up-tour">Tour</label>
-            <input class="input" id="up-tour" type="text" placeholder="e.g. Florida Junior Tour" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="up-start">Start Date</label>
-            <input class="input" id="up-start" type="date" required />
-          </div>
-          <div class="field">
-            <label for="up-end">End Date (Optional)</label>
-            <input class="input" id="up-end" type="date" />
-          </div>
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" id="up-cancel-btn" style="display:none;" onclick="resetUpcomingForm()">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-sm" id="up-submit-btn">+ Add Upcoming Event</button>
-        </div>
-      </form>
     </section>
 
-    <!-- ================= 4. PAST TOURNAMENT RESULTS ================= -->
-    <section class="card" id="section-results">
-      <div class="section-head">
-        <div>
+    <!-- ================= 5. PAST TOURNAMENT RESULTS ================= -->
+    <section class="card is-accordion" id="section-results">
+      <button type="button" class="accordion-header" onclick="toggleSection('section-results')" aria-expanded="false">
+        <div class="accordion-head-left">
           <h2 class="section-title">Past Tournament Results</h2>
           <p class="section-sub">Edit or remove any recorded result below.</p>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="exportResultsCSV()">Export CSV</button>
-      </div>
+        <div class="accordion-head-right">
+          <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </button>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Tournament</th>
-              <th>Yardage</th>
-              <th>Scores / Finish</th>
-              <th style="text-align:right;">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="results-tbody"></tbody>
-        </table>
+      <div class="accordion-body">
+        <div class="body-toolbar">
+          <span class="body-hint">Sorted newest first. Click Edit to load an entry into the top form.</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportResultsCSV()">Export CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Tournament</th>
+                <th>Yardage</th>
+                <th>Scores / Finish</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
@@ -1428,6 +1711,16 @@
           <div class="pv-section">
             <div class="pv-sec-head">
               <div>
+                <div class="pv-sec-eyebrow">Mechanics &amp; Short Game</div>
+                <div class="pv-sec-title">Swing Video</div>
+              </div>
+            </div>
+            <div class="pv-video-grid" id="pv-video-grid"></div>
+          </div>
+
+          <div class="pv-section">
+            <div class="pv-sec-head">
+              <div>
                 <div class="pv-sec-eyebrow">Looking Ahead</div>
                 <div class="pv-sec-title">Upcoming 2027 Schedule</div>
               </div>
@@ -1470,16 +1763,20 @@
     const DEFAULT_STATE = {
       lastUpdated: "Dec. 21, 2026",
       stats: [
-        { id: "s1", title: "Scoring Average", value: "75" },
-        { id: "s2", title: "Handicap Index", value: "+0.1" },
-        { id: "s3", title: "Driver Club Speed", value: "118 MPH" },
-        { id: "s4", title: "Ball Speed", value: "177 MPH" },
-        { id: "s5", title: "Driver Carry", value: "292 YDS" },
+        { id: "s1", title: "Scoring Average", value: "77" },
+        { id: "s2", title: "Handicap Index", value: "0.1" },
+        { id: "s3", title: "Driver Club Speed", value: "120 MPH" },
+        { id: "s4", title: "Ball Speed", value: "182 MPH" },
+        { id: "s5", title: "Driver Carry", value: "280 YDS" },
         { id: "s6", title: "7-Iron Carry", value: "176 YDS" },
-        { id: "s7", title: "GPA", value: "3.8" },
+        { id: "s7", title: "GPA", value: "3.7" },
         { id: "s8", title: "Academic Recognition", value: "Honor Roll" },
         { id: "s9", title: "Height", value: "6'1\"" },
-        { id: "s10", title: "Weight", value: "180" }
+        { id: "s10", title: "Weight", value: "180 lbs" }
+      ],
+      videos: [
+        { id: "v1", title: "Swing Clip 1 — Biomechanics & Launch", description: "Full-speed swing sequence", source: "IMG_6561.MOV" },
+        { id: "v2", title: "Swing Clip 2 — Tempo & Precision", description: "Ball-striking and stroke control", source: "IMG_6882.MOV" }
       ],
       upcoming: [
         { id: "u1", tournament: "FJT Sarasota", startDate: "2027-01-09", endDate: "2027-01-10", date: "Jan. 9-10", tour: "Florida Junior Tour" },
@@ -1504,14 +1801,31 @@
     let state = loadState();
     let editingResultId = null;
     let editingUpcomingId = null;
+    let editingStatId = null;
+    let editingVideoId = null;
     let toastTimer = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.videos)) {
+            parsed.videos = JSON.parse(JSON.stringify(DEFAULT_STATE.videos));
+          }
+          return parsed;
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function toggleSection(sectionId, forceOpen = null) {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+      const shouldOpen = forceOpen === null ? !section.classList.contains("is-open") : forceOpen;
+      section.classList.toggle("is-open", shouldOpen);
+      const header = section.querySelector(".accordion-header");
+      if (header) header.setAttribute("aria-expanded", String(shouldOpen));
     }
 
     function saveState(msg = "Saved") {
@@ -1676,7 +1990,8 @@
       document.getElementById("res-place").value = r.finishPlace || "";
       document.getElementById("res-tied").checked = !!r.isTied;
       document.getElementById("res-submit-btn").textContent = "Update Result";
-      document.getElementById("cancel-edit-btn").style.display = "inline-flex";
+      document.getElementById("edit-banner").style.display = "flex";
+      toggleSection("section-update", true);
       updateResultPreview();
       document.getElementById("section-update").scrollIntoView({ behavior: "smooth" });
     }
@@ -1693,113 +2008,337 @@
     function resetResultForm() {
       editingResultId = null;
       document.getElementById("result-form").reset();
+      const upSelect = document.getElementById("res-upcoming-select");
+      if (upSelect) upSelect.value = "";
       document.getElementById("res-start").value = new Date().toISOString().slice(0, 10);
       document.getElementById("res-submit-btn").textContent = "Save Result";
-      document.getElementById("cancel-edit-btn").style.display = "none";
+      document.getElementById("edit-banner").style.display = "none";
       updateResultPreview();
     }
 
     /* ================= 2. KEY NUMBERS (HERO STATS) ================= */
     function renderStats() {
       const list = document.getElementById("stats-list");
-      list.innerHTML = state.stats.map(s => `
-        <div class="stat-row">
-          <input class="input" type="text" value="${esc(s.title)}" placeholder="Stat Title" onchange="updateStat('${s.id}', 'title', this.value)" />
-          <input class="input stat-val-input" type="text" value="${esc(s.value)}" placeholder="Value" onchange="updateStat('${s.id}', 'value', this.value)" />
-          <button type="button" class="icon-btn danger" onclick="deleteStatRow('${s.id}')" title="Remove row" aria-label="Remove stat row">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-          </button>
-        </div>
-      `).join("");
+      list.innerHTML = state.stats.map((s, idx) => {
+        const isEditing = editingStatId === s.id;
+        if (isEditing) {
+          return `
+            <div class="stat-row is-editing">
+              <input class="input" id="stat-title-${s.id}" type="text" value="${esc(s.title)}" placeholder="Stat Title" onkeydown="if(event.key==='Enter')saveStatRow('${s.id}')" />
+              <input class="input stat-val-input" id="stat-val-${s.id}" type="text" value="${esc(s.value)}" placeholder="Value" onkeydown="if(event.key==='Enter')saveStatRow('${s.id}')" />
+              <div class="stat-row-actions">
+                <button type="button" class="stat-save-btn" onclick="saveStatRow('${s.id}')">Save</button>
+                <button type="button" class="icon-btn" onclick="cancelEditStat('${s.id}')" title="Cancel" aria-label="Cancel editing stat">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="stat-row">
+            <span class="stat-locked-text">${esc(s.title) || '<span class="is-placeholder">Untitled Stat</span>'}</span>
+            <span class="stat-locked-val">${esc(s.value) || '<span class="is-placeholder">—</span>'}</span>
+            <div class="stat-row-actions">
+              <button type="button" class="icon-btn" onclick="startEditStat('${s.id}')" title="Edit stat" aria-label="Edit stat">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+              <button type="button" class="icon-btn" onclick="moveStat(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="Move up" aria-label="Move stat up">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+              </button>
+              <button type="button" class="icon-btn" onclick="moveStat(${idx}, 1)" ${idx === state.stats.length - 1 ? "disabled" : ""} title="Move down" aria-label="Move stat down">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <button type="button" class="icon-btn danger" onclick="deleteStatRow('${s.id}')" title="Remove row" aria-label="Remove stat row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function updateStat(id, field, value) {
+    function startEditStat(id) {
+      editingStatId = id;
+      renderStats();
+      const input = document.getElementById(`stat-title-${id}`);
+      if (input) input.focus();
+    }
+
+    function saveStatRow(id) {
       const stat = state.stats.find(s => s.id === id);
-      if (!stat) return;
-      stat[field] = value.trim();
-      saveState("Saved");
+      const titleEl = document.getElementById(`stat-title-${id}`);
+      const valEl = document.getElementById(`stat-val-${id}`);
+      if (!stat || !titleEl || !valEl) return;
+      const newTitle = titleEl.value.trim();
+      const newVal = valEl.value.trim();
+      if (!newTitle) {
+        showToast("Please enter a stat title", true);
+        titleEl.focus();
+        return;
+      }
+      stat.title = newTitle;
+      stat.value = newVal;
+      editingStatId = null;
+      renderStats();
+      saveState(`Saved "${newTitle}"`);
+    }
+
+    function cancelEditStat(id) {
+      const stat = state.stats.find(s => s.id === id);
+      if (stat && !stat.title && !stat.value) {
+        state.stats = state.stats.filter(s => s.id !== id);
+      }
+      editingStatId = null;
+      renderStats();
+    }
+
+    function moveStat(index, delta) {
+      const targetIndex = index + delta;
+      if (targetIndex < 0 || targetIndex >= state.stats.length) return;
+      const temp = state.stats[index];
+      state.stats[index] = state.stats[targetIndex];
+      state.stats[targetIndex] = temp;
+      renderStats();
+      saveState("Reordered stats");
     }
 
     function addStatRow() {
-      state.stats.push({ id: "s_" + Date.now(), title: "", value: "" });
+      const newId = "s_" + Date.now();
+      state.stats.push({ id: newId, title: "", value: "" });
+      editingStatId = newId;
       renderStats();
-      saveState("Added stat row");
+      const input = document.getElementById(`stat-title-${newId}`);
+      if (input) input.focus();
     }
 
     function deleteStatRow(id) {
       state.stats = state.stats.filter(s => s.id !== id);
+      if (editingStatId === id) editingStatId = null;
       renderStats();
       saveState("Removed stat row");
     }
 
-    /* ================= 3. UPCOMING EVENTS ================= */
+    /* ================= 3. SWING VIDEOS ================= */
+    function renderVideos() {
+      const list = document.getElementById("video-list");
+      if (state.videos.length === 0) {
+        list.innerHTML = `<div class="empty-msg">No swing videos added yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.videos.map(v => {
+        if (editingVideoId === v.id) {
+          return `
+            <div class="video-item-row" style="flex-direction:column; align-items:stretch; background:#f8faf9;">
+              <div class="row-2" style="width:100%;">
+                <div class="field">
+                  <label for="edit-vid-title-${v.id}">Video Title</label>
+                  <input class="input" id="edit-vid-title-${v.id}" type="text" value="${esc(v.title)}" placeholder="Video title" />
+                </div>
+                <div class="field">
+                  <label for="edit-vid-src-${v.id}">Video File / URL</label>
+                  <div class="input-with-suffix">
+                    <input class="input" id="edit-vid-src-${v.id}" type="text" value="${esc(v.source)}" placeholder="e.g. IMG_6561.MOV" />
+                    <button type="button" class="input-browse-btn" onclick="document.getElementById('edit-vid-file-${v.id}').click()" title="Choose video from device">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                      Browse
+                    </button>
+                  </div>
+                  <input type="file" id="edit-vid-file-${v.id}" accept="video/*" style="display:none;" onchange="handleVideoFileSelect(this, 'edit-vid-src-${v.id}')" />
+                </div>
+              </div>
+              <div class="field" style="width:100%;">
+                <label for="edit-vid-desc-${v.id}">Description / Subtitle</label>
+                <input class="input" id="edit-vid-desc-${v.id}" type="text" value="${esc(v.description || "")}" placeholder="Short description" />
+              </div>
+              <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditVideo()">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveEditVideo('${v.id}')">Save</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="video-item-row">
+            <div class="video-item-info">
+              <span class="video-item-title">${esc(v.title)}</span>
+              ${v.description ? `<span class="video-item-desc">${esc(v.description)}</span>` : ""}
+              <span class="video-item-src">${esc(v.source)}</span>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="icon-btn" onclick="editVideo('${v.id}')" title="Edit video" aria-label="Edit video">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+              <button type="button" class="icon-btn danger" onclick="removeVideo('${v.id}')" title="Remove video" aria-label="Remove video">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function editVideo(id) {
+      editingVideoId = id;
+      renderVideos();
+      const input = document.getElementById(`edit-vid-title-${id}`);
+      if (input) input.focus();
+    }
+
+    function cancelEditVideo() {
+      editingVideoId = null;
+      renderVideos();
+    }
+
+    function saveEditVideo(id) {
+      const target = state.videos.find(v => v.id === id);
+      if (!target) return;
+      const title = (document.getElementById(`edit-vid-title-${id}`)?.value || "").trim();
+      const source = (document.getElementById(`edit-vid-src-${id}`)?.value || "").trim();
+      const description = (document.getElementById(`edit-vid-desc-${id}`)?.value || "").trim();
+      if (!title || !source) {
+        showToast("Title and Video File/URL are required", true);
+        return;
+      }
+      target.title = title;
+      target.source = source;
+      target.description = description;
+      editingVideoId = null;
+      renderVideos();
+      saveState(`Saved "${title}"`);
+    }
+
+    function handleAddVideo(e) {
+      e.preventDefault();
+      const title = document.getElementById("vid-title").value.trim();
+      const source = document.getElementById("vid-src").value.trim();
+      const description = document.getElementById("vid-desc").value.trim();
+      if (!title || !source) return;
+      state.videos.push({ id: "v_" + Date.now(), title, description, source });
+      document.getElementById("vid-title").value = "";
+      document.getElementById("vid-src").value = "";
+      document.getElementById("vid-desc").value = "";
+      renderVideos();
+      saveState(`Added "${title}"`);
+    }
+
+    function removeVideo(id) {
+      const target = state.videos.find(v => v.id === id);
+      if (!target) return;
+      if (editingVideoId === id) editingVideoId = null;
+      state.videos = state.videos.filter(v => v.id !== id);
+      renderVideos();
+      saveState(`Removed "${target.title}"`);
+    }
+
+    function handleVideoFileSelect(fileInput, targetInputId) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const targetInput = document.getElementById(targetInputId);
+      if (targetInput) {
+        targetInput.value = file.name;
+        showToast(`Selected "${file.name}"`);
+      }
+      fileInput.value = "";
+    }
+
+    /* ================= 4. UPCOMING EVENTS ================= */
     function renderUpcoming() {
       const list = document.getElementById("upcoming-list");
       const datalist = document.getElementById("upcoming-datalist");
+      const upSelect = document.getElementById("res-upcoming-select");
+      const upWrap = document.getElementById("res-upcoming-wrap");
 
-      const comingUpResults = state.results
-        .filter(r => formatResultBadge(r.rounds, r.finishPlace, r.isTied).text === "Coming Up")
-        .map(r => r.tournament);
-      const allOptions = [...new Set([...state.upcoming.map(u => u.tournament), ...comingUpResults])];
-      datalist.innerHTML = allOptions.map(name => `<option value="${esc(name)}"></option>`).join("");
+      if (datalist) {
+        datalist.innerHTML = state.upcoming
+          .map(u => `<option value="${esc(u.tournament)}"></option>`)
+          .join("");
+      }
+
+      if (upSelect && upWrap) {
+        upWrap.style.display = state.upcoming.length > 0 ? "flex" : "none";
+        const currentVal = upSelect.value;
+        upSelect.innerHTML = `<option value="">Select an upcoming event...</option>` +
+          state.upcoming.map(u => {
+            const displayDate = u.startDate ? formatDateRange(u.startDate, u.endDate) : (u.date || "");
+            return `<option value="${u.id}">${esc(u.tournament)}${displayDate ? ` — ${esc(displayDate)}` : ""}</option>`;
+          }).join("");
+        if (state.upcoming.some(u => u.id === currentVal)) {
+          upSelect.value = currentVal;
+        }
+      }
 
       if (state.upcoming.length === 0) {
-        list.innerHTML = `<div class="empty-msg">No upcoming events. Add one below.</div>`;
+        list.innerHTML = `<div class="empty-msg">No upcoming events scheduled.</div>`;
         return;
       }
 
-      list.innerHTML = state.upcoming.map(u => `
-        <div class="upcoming-row">
-          <div class="upcoming-info">
-            <span class="upcoming-name">${esc(u.tournament)}</span>
-            <span class="upcoming-meta"><span class="upcoming-date">${esc(u.startDate ? formatDateRange(u.startDate, u.endDate) : u.date)}</span>${u.tour ? ` &middot; ${esc(u.tour)}` : ""}</span>
+      list.innerHTML = state.upcoming.map(u => {
+        const displayDate = u.startDate ? formatDateRange(u.startDate, u.endDate) : (u.date || "");
+        return `
+          <div class="video-item-row">
+            <div class="video-item-info">
+              <span class="video-item-title">${esc(u.tournament)}</span>
+              <span class="video-item-desc">${esc(displayDate)}${u.tour ? ` · ${esc(u.tour)}` : ""}</span>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="enterScoreFromUpcoming('${u.id}')">Enter Score</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="editUpcoming('${u.id}')">Edit</button>
+              <button type="button" class="icon-btn danger" onclick="removeUpcoming('${u.id}')" title="Remove event" aria-label="Remove upcoming event">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="row-actions">
-            <button type="button" class="btn btn-primary btn-sm" onclick="prefillFromUpcoming('${u.id}')">Enter Score</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="editUpcoming('${u.id}')">Edit</button>
-            <button type="button" class="icon-btn danger" onclick="removeUpcoming('${u.id}')" title="Remove" aria-label="Remove upcoming event">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            </button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
-    function prefillFromUpcoming(id) {
+    function selectUpcomingForResult(id) {
+      if (!id) return;
       const u = state.upcoming.find(item => item.id === id);
       if (!u) return;
-      editingResultId = null;
       document.getElementById("res-name").value = u.tournament;
-      document.getElementById("res-start").value = u.startDate || new Date().toISOString().slice(0, 10);
+      if (u.startDate) document.getElementById("res-start").value = u.startDate;
       document.getElementById("res-end").value = u.endDate || "";
-      document.getElementById("res-yardage").value = "";
-      document.getElementById("res-r1").value = "";
-      document.getElementById("res-r2").value = "";
-      document.getElementById("res-r3").value = "";
-      document.getElementById("res-r4").value = "";
-      document.getElementById("res-place").value = "";
-      document.getElementById("res-tied").checked = false;
-      document.getElementById("res-submit-btn").textContent = "Save Result";
-      document.getElementById("cancel-edit-btn").style.display = "none";
+      updateResultPreview();
+    }
+
+    function enterScoreFromUpcoming(id) {
+      const u = state.upcoming.find(item => item.id === id);
+      if (!u) return;
+      resetResultForm();
+      document.getElementById("res-upcoming-select").value = u.id;
+      document.getElementById("res-name").value = u.tournament;
+      if (u.startDate) document.getElementById("res-start").value = u.startDate;
+      document.getElementById("res-end").value = u.endDate || "";
+      toggleSection("section-update", true);
       updateResultPreview();
       document.getElementById("section-update").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("res-r1").focus();
     }
 
     function handleAddUpcoming(e) {
       e.preventDefault();
       const tournament = document.getElementById("up-name").value.trim();
+      const tour = document.getElementById("up-tour").value.trim();
       const startDate = document.getElementById("up-start").value;
       const endDate = document.getElementById("up-end").value || startDate;
-      const date = formatDateRange(startDate, endDate);
-      const tour = document.getElementById("up-tour").value.trim();
+      if (!tournament || !startDate) return;
 
       if (editingUpcomingId) {
-        const u = state.upcoming.find(item => item.id === editingUpcomingId);
-        if (u) Object.assign(u, { tournament, startDate, endDate, date, tour });
+        const item = state.upcoming.find(u => u.id === editingUpcomingId);
+        if (item) {
+          Object.assign(item, { tournament, tour, startDate, endDate, date: formatDateRange(startDate, endDate) });
+        }
         saveState(`Updated "${tournament}"`);
       } else {
-        state.upcoming.push({ id: "u_" + Date.now(), tournament, startDate, endDate, date, tour });
+        state.upcoming.push({
+          id: "u_" + Date.now(),
+          tournament,
+          startDate,
+          endDate,
+          date: formatDateRange(startDate, endDate),
+          tour
+        });
         saveState(`Added "${tournament}"`);
       }
       resetUpcomingForm();
@@ -1811,18 +2350,18 @@
       if (!u) return;
       editingUpcomingId = id;
       document.getElementById("up-name").value = u.tournament;
+      document.getElementById("up-tour").value = u.tour || "";
       document.getElementById("up-start").value = u.startDate || "";
       document.getElementById("up-end").value = u.endDate || "";
-      document.getElementById("up-tour").value = u.tour || "";
-      document.getElementById("up-submit-btn").textContent = "Save Event";
+      document.getElementById("up-submit-btn").textContent = "Update Event";
       document.getElementById("up-cancel-btn").style.display = "inline-flex";
-      document.getElementById("up-name").focus();
     }
 
     function removeUpcoming(id) {
       const target = state.upcoming.find(u => u.id === id);
       if (!target) return;
       state.upcoming = state.upcoming.filter(u => u.id !== id);
+      if (editingUpcomingId === id) resetUpcomingForm();
       saveState(`Removed "${target.tournament}"`);
       renderUpcoming();
     }
@@ -1830,35 +2369,33 @@
     function resetUpcomingForm() {
       editingUpcomingId = null;
       document.getElementById("up-name").value = "";
+      document.getElementById("up-tour").value = "";
       document.getElementById("up-start").value = "";
       document.getElementById("up-end").value = "";
-      document.getElementById("up-tour").value = "";
       document.getElementById("up-submit-btn").textContent = "+ Add Upcoming Event";
       document.getElementById("up-cancel-btn").style.display = "none";
     }
 
-    /* ================= 4. PAST TOURNAMENT RESULTS ================= */
+    /* ================= 5. PAST TOURNAMENT RESULTS ================= */
     function renderResults() {
       const tbody = document.getElementById("results-tbody");
-      const sorted = [...state.results].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
-
-      if (sorted.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">No tournament results yet.</td></tr>`;
+      if (state.results.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">No tournament results recorded yet.</td></tr>`;
         return;
       }
-
+      const sorted = [...state.results].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
       tbody.innerHTML = sorted.map(r => {
         const badge = formatResultBadge(r.rounds, r.finishPlace, r.isTied);
         return `
           <tr>
             <td class="date-cell">${esc(formatDateRange(r.startDate, r.endDate))}</td>
             <td class="tourney-cell">${esc(r.tournament)}</td>
-            <td class="yardage-cell">${r.yardage ? `${esc(r.yardage)} yds` : ""}</td>
+            <td class="yardage-cell">${r.yardage ? `${esc(r.yardage)} yards` : ""}</td>
             <td class="result-cell"><span class="${badge.cls}">${esc(badge.text)}</span></td>
-            <td class="actions-cell">
+            <td class="actions-cell" style="text-align:right; white-space:nowrap;">
               <div class="row-actions" style="justify-content:flex-end;">
                 <button type="button" class="btn btn-outline btn-sm" onclick="editResult('${r.id}')">Edit</button>
-                <button type="button" class="icon-btn danger" onclick="deleteResult('${r.id}')" title="Delete" aria-label="Delete result">
+                <button type="button" class="icon-btn danger" onclick="deleteResult('${r.id}')" title="Remove result" aria-label="Remove result">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                 </button>
               </div>
@@ -1951,6 +2488,27 @@
           </div>
         `).join("");
 
+      // Swing Videos grid
+      const vidGrid = document.getElementById("pv-video-grid");
+      if (state.videos.length === 0) {
+        vidGrid.innerHTML = `<div class="empty-msg">No swing videos added yet.</div>`;
+      } else {
+        vidGrid.innerHTML = state.videos.map(v => `
+          <div class="pv-video-card">
+            <div class="pv-video-stage">
+              <div class="pv-video-play" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+              <div class="pv-video-src">${esc(v.source)}</div>
+            </div>
+            <div class="pv-video-meta">
+              <div class="pv-video-title">${esc(v.title)}</div>
+              ${v.description ? `<div class="pv-video-desc">${esc(v.description)}</div>` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
+
       // Upcoming 2027 Schedule title-first calendar boxes
       const upGrid = document.getElementById("pv-upcoming-grid");
       if (state.upcoming.length === 0) {
@@ -2003,6 +2561,7 @@
     function renderAll() {
       document.getElementById("last-updated-text").textContent = `Last updated: ${state.lastUpdated}`;
       renderStats();
+      renderVideos();
       renderUpcoming();
       renderResults();
     }
