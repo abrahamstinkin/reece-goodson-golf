@@ -1283,6 +1283,64 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      /* Stack Hero Stats cleanly on mobile so labels & values never clip */
+      .stats-header-row {
+        display: none;
+      }
+
+      .stat-row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "title val"
+          "actions actions";
+        gap: 6px 12px;
+        padding: 12px 14px;
+        align-items: center;
+      }
+
+      .stat-locked-text {
+        grid-area: title;
+        padding: 0;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+        font-size: 0.9rem;
+        line-height: 1.3;
+        color: var(--text-muted);
+      }
+
+      .stat-locked-val {
+        grid-area: val;
+        padding: 0;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+        font-size: 1rem;
+        text-align: right;
+      }
+
+      .stat-row-actions {
+        grid-area: actions;
+        justify-content: flex-end;
+        padding-top: 8px;
+        margin-top: 2px;
+        border-top: 1px solid var(--border);
+        gap: 8px;
+      }
+
+      .stat-row.is-editing {
+        grid-template-columns: 1fr;
+        grid-template-areas: none;
+        gap: 8px;
+      }
+
+      .stat-row.is-editing .stat-row-actions {
+        grid-area: auto;
+        padding-top: 4px;
+        margin-top: 0;
+        border-top: none;
+      }
+
       .table-wrap {
         border: none;
       }
