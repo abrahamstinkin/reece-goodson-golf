@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Reece Goodson · Stat Updater</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest-dark: #0e2418;
+      --forest-mid: #163826;
+      --fairway: #28a75b;
+      --fairway-hover: #218f4d;
+      --mint-light: #86efac;
+      --mint-soft: #ecfdf5;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --bg-page: #f4f7f5;
+      --surface: #ffffff;
+      --text-dark: #111827;
+      --text-muted: #5b6670;
+      --border: #e2e8e4;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ================= COMPACT TOP BAR ================= */
+    .topbar {
+      background-color: var(--forest-dark);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(134, 239, 172, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .saved-indicator {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--mint-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.9;
+    }
+
+    .saved-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--fairway);
+    }
+
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background-color: var(--fairway);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .preview-btn:hover {
+      background-color: var(--fairway-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ================= LAYOUT ================= */
+    .workspace {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .card-featured {
+      border-top: 4px solid var(--fairway);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      line-height: 1.1;
+      color: var(--forest-dark);
+    }
+
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= FORMS & INPUTS ================= */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--fairway);
+      box-shadow: 0 0 0 3px rgba(40, 167, 91, 0.14);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .finish-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .finish-controls {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-tile {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 39px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #f8faf9;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-tile input {
+      accent-color: var(--fairway);
+      width: 15px;
+      height: 15px;
+    }
+
+    .inline-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= LIVE TABLE ROW PREVIEW ================= */
+    .live-preview-box {
+      background-color: #f8faf9;
+      border: 1px dashed #b8c9be;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .live-preview-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fairway);
+    }
+
+    .live-preview-table-wrap {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .live-preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .live-preview-table thead {
+      background-color: #f8faf9;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .live-preview-table th {
+      padding: 8px 14px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .live-preview-table td {
+      padding: 12px 14px;
+      border-bottom: none;
+      vertical-align: middle;
+    }
+
+    .is-placeholder {
+      color: #9ca3af !important;
+      font-weight: 400 !important;
+      font-style: italic;
+    }
+
+    .input-with-suffix {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-suffix .input {
+      padding-right: 54px;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--fairway);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--fairway-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--border);
+      color: var(--text-dark);
+    }
+
+    .btn-outline:hover {
+      border-color: #cbd5cf;
+      background-color: #f9fbfa;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+
+    .btn-link {
+      background: transparent;
+      border: none;
+      color: var(--fairway);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-danger-soft {
+      background-color: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .btn-danger-soft:hover {
+      background-color: #fee2e2;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-dark);
+      border-color: #cbd5cf;
+    }
+
+    .icon-btn.danger:hover {
+      color: var(--danger);
+      border-color: #fecaca;
+      background-color: var(--danger-soft);
+    }
+
+    /* ================= KEY NUMBERS (SIMPLE 2-COL ROWS) ================= */
+    .stats-header-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 34px;
+      gap: 10px;
+      padding: 0 2px 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 34px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-row .input {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    .stat-row .stat-val-input {
+      font-weight: 600;
+      color: var(--forest-dark);
+    }
+
+    .stats-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ================= UPCOMING EVENTS (COMPACT LIST) ================= */
+    .upcoming-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .upcoming-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background-color: #ffffff;
+      flex-wrap: wrap;
+    }
+
+    .upcoming-row:last-child {
+      border-bottom: none;
+    }
+
+    .upcoming-info {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .upcoming-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--forest-dark);
+    }
+
+    .upcoming-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .upcoming-date {
+      color: var(--fairway);
+      font-weight: 600;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-upcoming-box {
+      background-color: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ================= RESULTS TABLE ================= */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    thead {
+      background-color: #f8faf9;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 10px 14px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #fafcfb;
+    }
+
+    .date-cell {
+      white-space: nowrap;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .tourney-cell {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .yardage-cell {
+      white-space: nowrap;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .score-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: #f1f5f3;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .score-chip.highlight {
+      background-color: var(--mint-soft);
+      color: var(--forest-mid);
+      border: 1px solid #bbf7d0;
+    }
+
+    .score-chip.upcoming {
+      background-color: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .empty-msg {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* ================= LIVE SITE PREVIEW MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 24, 16, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .preview-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      background: #14221a;
+      border: 1px solid rgba(134, 239, 172, 0.22);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-toolbar {
+      background: var(--forest-dark);
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(134, 239, 172, 0.16);
+      flex-wrap: wrap;
+    }
+
+    .preview-toolbar-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+    }
+
+    .preview-toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vp-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(134, 239, 172, 0.2);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .vp-btn {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .vp-btn.active {
+      background: var(--fairway);
+      color: #ffffff;
+    }
+
+    .preview-close-btn {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .preview-close-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .preview-stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      background: #0d1912;
+    }
+
+    .preview-frame {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--bg-page);
+      border-radius: 12px;
+      overflow: hidden;
+      height: fit-content;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      transition: max-width 0.25s ease;
+    }
+
+    .preview-frame.is-mobile {
+      max-width: 390px;
+      border: 6px solid #1f2937;
+      border-radius: 28px;
+    }
+
+    /* Live Preview Site Inner Styles */
+    .pv-hero {
+      background: linear-gradient(125deg, #0e2418 0%, #163826 100%);
+      color: #ffffff;
+      padding: 40px 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .preview-frame.is-mobile .pv-hero {
+      grid-template-columns: 1fr;
+      padding: 28px 20px;
+      gap: 20px;
+    }
+
+    .pv-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint-light);
+      margin-bottom: 8px;
+    }
+
+    .pv-hero-name {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 0.94;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .preview-frame.is-mobile .pv-hero-name {
+      font-size: 2.7rem;
+    }
+
+    .pv-vitals {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .pv-hero-card {
+      background: rgba(18, 46, 31, 0.65);
+      border: 1px solid rgba(134, 239, 172, 0.24);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+
+    .pv-card-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 14px;
+    }
+
+    .pv-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+
+    .pv-hero-val {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .pv-hero-lbl {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.66);
+      margin-top: 2px;
+    }
+
+    .pv-section {
+      padding: 32px 32px 8px;
+    }
+
+    .preview-frame.is-mobile .pv-section {
+      padding: 24px 18px 8px;
+    }
+
+    .pv-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pv-sec-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--fairway);
+    }
+
+    .pv-sec-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--forest-dark);
+      line-height: 1.05;
+    }
+
+    .pv-updated {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .pv-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .pv-bento-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .pv-bento-lbl {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .pv-bento-val {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      line-height: 1.05;
+    }
+
+    .pv-schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .preview-frame.is-mobile .pv-schedule-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pv-cal-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--fairway);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .pv-cal-top {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pv-cal-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--forest-dark);
+      line-height: 1.15;
+    }
+
+    .pv-cal-body {
+      padding: 11px 16px 14px;
+      background: #fafcfb;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pv-cal-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--fairway);
+    }
+
+    .pv-cal-tour {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .pv-table-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .preview-frame.is-mobile .pv-table-card {
+      background: transparent;
+      border: none;
+    }
+
+    .preview-frame.is-mobile .pv-table-card thead {
+      display: none;
+    }
+
+    .preview-frame.is-mobile .pv-table-card table,
+    .preview-frame.is-mobile .pv-table-card tbody,
+    .preview-frame.is-mobile .pv-table-card tr,
+    .preview-frame.is-mobile .pv-table-card td {
+      display: block;
+      width: 100%;
+    }
+
+    .preview-frame.is-mobile .pv-table-card tbody tr {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "d r" "t t" "y y";
+      gap: 4px 10px;
+      align-items: center;
+    }
+
+    .preview-frame.is-mobile .pv-table-card td {
+      padding: 0;
+      border: none;
+    }
+
+    .preview-frame.is-mobile .pv-td-date { grid-area: d; }
+    .preview-frame.is-mobile .pv-td-res { grid-area: r; text-align: right; }
+    .preview-frame.is-mobile .pv-td-tourney { grid-area: t; font-weight: 600; }
+    .preview-frame.is-mobile .pv-td-yard { grid-area: y; font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--forest-dark);
+      color: #ffffff;
+      border: 1px solid rgba(134, 239, 172, 0.3);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.is-error {
+      background-color: #7f1d1d;
+      border-color: #fca5a5;
+    }
+
+    /* ================= MOBILE ================= */
+    @media (max-width: 680px) {
+      .workspace {
+        padding: 16px 14px 48px;
+        gap: 18px;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      .row-2,
+      .row-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .rounds-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .table-wrap {
+        border: none;
+      }
+
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "date result"
+          "name name"
+          "yardage actions";
+        gap: 5px 10px;
+        align-items: center;
+      }
+
+      tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      td {
+        padding: 0;
+        border: none;
+      }
+
+      .date-cell { grid-area: date; }
+      .result-cell { grid-area: result; text-align: right; }
+      .tourney-cell { grid-area: name; font-size: 0.94rem; }
+      .yardage-cell { grid-area: yardage; }
+      .actions-cell { grid-area: actions; text-align: right; }
+
+      .live-preview-table-wrap {
+        background: transparent;
+        border: none;
+      }
+
+      .live-preview-table,
+      .live-preview-table tbody,
+      .live-preview-table tr,
+      .live-preview-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .live-preview-table thead {
+        display: none;
+      }
+
+      .live-preview-table tbody tr {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "date result"
+          "name name"
+          "yardage yardage";
+        gap: 4px 10px;
+        align-items: center;
+      }
+
+      .live-preview-table td {
+        padding: 0;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= COMPACT TOP BAR ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-title">Reece Goodson · Stat Updater</div>
+        <div class="brand-sub" id="last-updated-text">Last updated: Dec. 21, 2026</div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="saved-indicator" id="save-indicator">
+          <span class="saved-dot"></span>
+          <span id="save-status-text">Saved</span>
+        </span>
+        <button type="button" class="preview-btn" onclick="openPreviewModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          Preview Site
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- ================= 1. UPDATE PAST TOURNAMENT ================= -->
+    <section class="card card-featured" id="section-update">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Update Past Tournament</h1>
+          <p class="section-sub">Enter final scores for an event or add a new tournament result.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="cancel-edit-btn" style="display:none;" onclick="resetResultForm()">Cancel Edit</button>
+      </div>
+
+      <form class="form-grid" id="result-form" onsubmit="handleSaveResult(event)">
+        <div class="row-2">
+          <div class="field">
+            <label for="res-name">Tournament Name</label>
+            <input class="input" id="res-name" type="text" list="upcoming-datalist" placeholder="Select coming up or type new..." required oninput="updateResultPreview()" />
+            <datalist id="upcoming-datalist"></datalist>
+          </div>
+          <div class="field">
+            <label for="res-yardage">Yardage (Optional)</label>
+            <div class="input-with-suffix">
+              <input class="input" id="res-yardage" type="number" min="4000" max="8500" placeholder="e.g. 6850" oninput="updateResultPreview()" />
+              <span class="input-suffix">yards</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="res-start">Start Date</label>
+            <input class="input" id="res-start" type="date" required oninput="updateResultPreview()" />
+          </div>
+          <div class="field">
+            <label for="res-end">End Date (Optional)</label>
+            <input class="input" id="res-end" type="date" oninput="updateResultPreview()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Round Scores (Leave blank for "Coming Up")</label>
+          <div class="rounds-grid">
+            <input class="input" id="res-r1" type="number" min="55" max="130" placeholder="R1" oninput="updateResultPreview()" />
+            <input class="input" id="res-r2" type="number" min="55" max="130" placeholder="R2" oninput="updateResultPreview()" />
+            <input class="input" id="res-r3" type="number" min="55" max="130" placeholder="R3" oninput="updateResultPreview()" />
+            <input class="input" id="res-r4" type="number" min="55" max="130" placeholder="R4" oninput="updateResultPreview()" />
+          </div>
+        </div>
+
+        <div class="finish-row">
+          <div class="finish-controls">
+            <div class="field" style="width:120px;">
+              <label for="res-place">Finish Place</label>
+              <input class="input" id="res-place" type="number" min="1" max="300" placeholder="e.g. 8" oninput="updateResultPreview()" />
+            </div>
+            <label class="checkbox-tile" for="res-tied">
+              <input id="res-tied" type="checkbox" onchange="updateResultPreview()" />
+              Tied
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Table Row Preview -->
+        <div class="live-preview-box" aria-live="polite">
+          <div class="live-preview-label">Live Preview — How this will appear on the site</div>
+          <div class="live-preview-table-wrap">
+            <table class="live-preview-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Tournament</th>
+                  <th>Yardage</th>
+                  <th style="text-align:right;">Scores / Finish</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="date-cell is-placeholder" id="prev-date">Date</td>
+                  <td class="tourney-cell is-placeholder" id="prev-name">Tournament Name</td>
+                  <td class="yardage-cell" id="prev-yardage"></td>
+                  <td class="result-cell" style="text-align:right;">
+                    <span class="score-chip upcoming" id="res-preview-badge">Coming Up</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary" id="res-submit-btn">Save Result</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= 2. KEY NUMBERS (HERO STATS) ================= -->
+    <section class="card" id="section-stats">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Key Numbers (Hero Stats)</h2>
+          <p class="section-sub">Edit any stat title or value directly. Changes save automatically.</p>
+        </div>
+      </div>
+
+      <div class="stats-header-row">
+        <span>Stat Title</span>
+        <span>Metric / Value</span>
+        <span></span>
+      </div>
+      <div class="stats-list" id="stats-list"></div>
+
+      <div class="stats-footer">
+        <button type="button" class="btn btn-outline btn-sm" onclick="addStatRow()">+ Add Stat Row</button>
+      </div>
+    </section>
+
+    <!-- ================= 3. UPCOMING EVENTS ================= -->
+    <section class="card" id="section-upcoming">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Upcoming Events</h2>
+          <p class="section-sub">Click "Enter Score" after a tournament to move it into your results.</p>
+        </div>
+      </div>
+
+      <div class="upcoming-list" id="upcoming-list"></div>
+
+      <form class="add-upcoming-box" onsubmit="handleAddUpcoming(event)">
+        <div class="row-2">
+          <div class="field">
+            <label for="up-name">Tournament Name</label>
+            <input class="input" id="up-name" type="text" placeholder="e.g. AJGA Junior All-Star" required />
+          </div>
+          <div class="field">
+            <label for="up-tour">Tour</label>
+            <input class="input" id="up-tour" type="text" placeholder="e.g. Florida Junior Tour" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="up-start">Start Date</label>
+            <input class="input" id="up-start" type="date" required />
+          </div>
+          <div class="field">
+            <label for="up-end">End Date (Optional)</label>
+            <input class="input" id="up-end" type="date" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="up-cancel-btn" style="display:none;" onclick="resetUpcomingForm()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="up-submit-btn">+ Add Upcoming Event</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= 4. PAST TOURNAMENT RESULTS ================= -->
+    <section class="card" id="section-results">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Past Tournament Results</h2>
+          <p class="section-sub">Edit or remove any recorded result below.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportResultsCSV()">Export CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Tournament</th>
+              <th>Yardage</th>
+              <th>Scores / Finish</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= LIVE SITE PREVIEW MODAL ================= -->
+  <div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="preview-shell">
+      <div class="preview-toolbar">
+        <div class="preview-toolbar-title" id="preview-modal-title">Live Site Preview · Reece Goodson Golf</div>
+        <div class="preview-toolbar-controls">
+          <div class="vp-toggle" role="group" aria-label="Preview Viewport">
+            <button type="button" class="vp-btn active" id="vp-desktop-btn" onclick="setPreviewViewport('desktop')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Desktop
+            </button>
+            <button type="button" class="vp-btn" id="vp-mobile-btn" onclick="setPreviewViewport('mobile')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              Mobile
+            </button>
+          </div>
+          <button type="button" class="preview-close-btn" onclick="closePreviewModal()" aria-label="Close preview">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div class="preview-frame" id="preview-frame">
+          <div class="pv-hero">
+            <div>
+              <div class="pv-eyebrow">Class of 2029 · The Benjamin School | Palm Beach, FL</div>
+              <div class="pv-hero-name">Reece<br />Goodson</div>
+              <div class="pv-vitals" id="pv-vitals">Lefty golfer · 6'1" · 180 pounds · +0.1 HI</div>
+            </div>
+            <div class="pv-hero-card">
+              <div class="pv-card-kicker">Key Numbers</div>
+              <div class="pv-hero-grid" id="pv-hero-metrics"></div>
+            </div>
+          </div>
+
+          <div class="pv-section">
+            <div class="pv-sec-head">
+              <div>
+                <div class="pv-sec-eyebrow">TrackMan &amp; Playing Profile</div>
+                <div class="pv-sec-title">Performance Metrics</div>
+              </div>
+            </div>
+            <div class="pv-bento-grid" id="pv-bento-metrics"></div>
+          </div>
+
+          <div class="pv-section">
+            <div class="pv-sec-head">
+              <div>
+                <div class="pv-sec-eyebrow">Looking Ahead</div>
+                <div class="pv-sec-title">Upcoming 2027 Schedule</div>
+              </div>
+            </div>
+            <div class="pv-schedule-grid" id="pv-upcoming-grid"></div>
+          </div>
+
+          <div class="pv-section">
+            <div class="pv-sec-head">
+              <div>
+                <div class="pv-sec-eyebrow">Competitive Record</div>
+                <div class="pv-sec-title">Tournament Results</div>
+              </div>
+              <span class="pv-updated" id="pv-last-updated"></span>
+            </div>
+            <div class="pv-table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Tournament</th>
+                    <th>Yardage</th>
+                    <th style="text-align:right;">Scores / Finish</th>
+                  </tr>
+                </thead>
+                <tbody id="pv-results-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "rg_simple_stat_updater_v1";
+
+    const DEFAULT_STATE = {
+      lastUpdated: "Dec. 21, 2026",
+      stats: [
+        { id: "s1", title: "Scoring Average", value: "75" },
+        { id: "s2", title: "Handicap Index", value: "+0.1" },
+        { id: "s3", title: "Driver Club Speed", value: "118 MPH" },
+        { id: "s4", title: "Ball Speed", value: "177 MPH" },
+        { id: "s5", title: "Driver Carry", value: "292 YDS" },
+        { id: "s6", title: "7-Iron Carry", value: "176 YDS" },
+        { id: "s7", title: "GPA", value: "3.8" },
+        { id: "s8", title: "Academic Recognition", value: "Honor Roll" },
+        { id: "s9", title: "Height", value: "6'1\"" },
+        { id: "s10", title: "Weight", value: "180" }
+      ],
+      upcoming: [
+        { id: "u1", tournament: "FJT Sarasota", startDate: "2027-01-09", endDate: "2027-01-10", date: "Jan. 9-10", tour: "Florida Junior Tour" },
+        { id: "u2", tournament: "FJT Vero Beach", startDate: "2027-01-30", endDate: "2027-01-31", date: "Jan. 30-31", tour: "Florida Junior Tour" }
+      ],
+      results: [
+        { id: "r1", tournament: "Donald Ross Junior Championship at Pinehurst", startDate: "2026-12-27", endDate: "2026-12-30", yardage: "", rounds: [], finishPlace: "", isTied: false },
+        { id: "r2", tournament: "2026 First Tee Miami Doral Junior Classic", startDate: "2026-12-21", endDate: "2026-12-23", yardage: "", rounds: [], finishPlace: "", isTied: false },
+        { id: "r3", tournament: "The Junior Tour Thanksgiving Championship at Cabot", startDate: "2026-11-27", endDate: "2026-11-29", yardage: "", rounds: [75, 74], finishPlace: 8, isTied: false },
+        { id: "r4", tournament: "HJT Orlando Fall Junior Open at Eagle Creek", startDate: "2026-10-24", endDate: "2026-10-25", yardage: "6857", rounds: [79, 74], finishPlace: 23, isTied: true },
+        { id: "r5", tournament: "JGNC Florida Regional Final at Mission Inn", startDate: "2026-09-26", endDate: "2026-09-27", yardage: "6700", rounds: [80, 76], finishPlace: 20, isTied: true },
+        { id: "r6", tournament: "SFPGA Jim McClean Labor Day Classic at PGA National", startDate: "2026-09-05", endDate: "2026-09-07", yardage: "6760", rounds: [78, 77, 83], finishPlace: "", isTied: false },
+        { id: "r7", tournament: "FJT Junior Match Play", startDate: "2026-07-20", endDate: "2026-07-23", yardage: "6902", rounds: [80, 76], finishPlace: 15, isTied: true },
+        { id: "r8", tournament: "AJGA Junior All-Star at Fleming Island", startDate: "2026-06-01", endDate: "2026-06-04", yardage: "6662", rounds: [71, 76, 76, 79], finishPlace: "", isTied: false },
+        { id: "r9", tournament: "FJT Rockledge Open, (13-15)", startDate: "2026-03-07", endDate: "2026-03-08", yardage: "6398", rounds: [73, 76], finishPlace: 5, isTied: true },
+        { id: "r10", tournament: "HJT Saddlebrook Winter Junior Open", startDate: "2025-11-08", endDate: "2025-11-09", yardage: "6480", rounds: [73, 79], finishPlace: 1, isTied: false }
+      ]
+    };
+
+    const MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+
+    let state = loadState();
+    let editingResultId = null;
+    let editingUpcomingId = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState(msg = "Saved") {
+      const d = new Date();
+      state.lastUpdated = `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      document.getElementById("last-updated-text").textContent = `Last updated: ${state.lastUpdated}`;
+      document.getElementById("save-status-text").textContent = "Saved";
+      if (msg) showToast(msg);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `toast show${isError ? " is-error" : ""}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function formatDateRange(startIso, endIso) {
+      if (!startIso) return "";
+      const [sy, sm, sd] = startIso.split("-").map(Number);
+      const sMonth = MONTHS[sm - 1];
+      if (!endIso || endIso === startIso) return `${sMonth} ${sd}`;
+      const [ey, em, ed] = endIso.split("-").map(Number);
+      if (sm === em && sy === ey) return `${sMonth} ${sd}-${ed}`;
+      return `${sMonth} ${sd}-${MONTHS[em - 1]} ${ed}`;
+    }
+
+    function getOrdinal(n) {
+      const num = parseInt(n, 10);
+      const mod100 = num % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+      switch (num % 10) {
+        case 1: return `${num}st`;
+        case 2: return `${num}nd`;
+        case 3: return `${num}rd`;
+        default: return `${num}th`;
+      }
+    }
+
+    function formatResultBadge(rounds, finishPlace, isTied) {
+      const clean = (rounds || []).filter(v => v !== "" && v !== null && !isNaN(Number(v)));
+      if (clean.length === 0 && !finishPlace) {
+        return { text: "Coming Up", cls: "score-chip upcoming" };
+      }
+      const parts = [];
+      if (clean.length > 0) parts.push(clean.join("-"));
+      const p = parseInt(finishPlace, 10);
+      let top10 = false;
+      if (!isNaN(p) && p > 0) {
+        top10 = p <= 10;
+        parts.push(`${getOrdinal(p)} Place${isTied ? " (tied)" : ""}`);
+      }
+      return { text: parts.join(", "), cls: top10 ? "score-chip highlight" : "score-chip" };
+    }
+
+    /* ================= 1. UPDATE PAST TOURNAMENT ================= */
+    function getFormRounds() {
+      return ["res-r1", "res-r2", "res-r3", "res-r4"]
+        .map(id => document.getElementById(id).value.trim())
+        .filter(v => v !== "" && !isNaN(Number(v)))
+        .map(Number);
+    }
+
+    function updateResultPreview() {
+      const name = document.getElementById("res-name").value.trim();
+      const start = document.getElementById("res-start").value;
+      const end = document.getElementById("res-end").value;
+      const yardage = document.getElementById("res-yardage").value.trim();
+      const rounds = getFormRounds();
+      const place = document.getElementById("res-place").value.trim();
+      const tied = document.getElementById("res-tied").checked;
+
+      // Update Date
+      const dateEl = document.getElementById("prev-date");
+      if (start) {
+        dateEl.textContent = formatDateRange(start, end);
+        dateEl.classList.remove("is-placeholder");
+      } else {
+        dateEl.textContent = "Date";
+        dateEl.classList.add("is-placeholder");
+      }
+
+      // Update Tournament Name
+      const nameEl = document.getElementById("prev-name");
+      if (name) {
+        nameEl.textContent = name;
+        nameEl.classList.remove("is-placeholder");
+      } else {
+        nameEl.textContent = "Tournament Name";
+        nameEl.classList.add("is-placeholder");
+      }
+
+      // Update Yardage
+      document.getElementById("prev-yardage").textContent = yardage ? `${yardage} yards` : "";
+
+      // Update Scores / Finish Badge
+      const badge = formatResultBadge(rounds, place, tied);
+      const badgeEl = document.getElementById("res-preview-badge");
+      badgeEl.textContent = badge.text;
+      badgeEl.className = badge.cls;
+    }
+
+    function handleSaveResult(e) {
+      e.preventDefault();
+      const tournament = document.getElementById("res-name").value.trim();
+      const startDate = document.getElementById("res-start").value;
+      const endDate = document.getElementById("res-end").value || startDate;
+      const yardage = document.getElementById("res-yardage").value.trim();
+      const rounds = getFormRounds();
+      const finishPlace = document.getElementById("res-place").value.trim();
+      const isTied = document.getElementById("res-tied").checked;
+
+      if (editingResultId) {
+        const item = state.results.find(r => r.id === editingResultId);
+        if (item) {
+          Object.assign(item, { tournament, startDate, endDate, yardage, rounds, finishPlace, isTied });
+        }
+        saveState(`Updated "${tournament}"`);
+      } else {
+        state.results.unshift({
+          id: "r_" + Date.now(),
+          tournament,
+          startDate,
+          endDate,
+          yardage,
+          rounds,
+          finishPlace,
+          isTied
+        });
+        // Remove matching event from Upcoming if present
+        const lower = tournament.toLowerCase();
+        state.upcoming = state.upcoming.filter(u => u.tournament.trim().toLowerCase() !== lower);
+        saveState(`Saved "${tournament}"`);
+      }
+
+      resetResultForm();
+      renderAll();
+    }
+
+    function editResult(id) {
+      const r = state.results.find(item => item.id === id);
+      if (!r) return;
+      editingResultId = id;
+      document.getElementById("res-name").value = r.tournament;
+      document.getElementById("res-start").value = r.startDate;
+      document.getElementById("res-end").value = r.endDate || "";
+      document.getElementById("res-yardage").value = r.yardage || "";
+      document.getElementById("res-r1").value = r.rounds[0] ?? "";
+      document.getElementById("res-r2").value = r.rounds[1] ?? "";
+      document.getElementById("res-r3").value = r.rounds[2] ?? "";
+      document.getElementById("res-r4").value = r.rounds[3] ?? "";
+      document.getElementById("res-place").value = r.finishPlace || "";
+      document.getElementById("res-tied").checked = !!r.isTied;
+      document.getElementById("res-submit-btn").textContent = "Update Result";
+      document.getElementById("cancel-edit-btn").style.display = "inline-flex";
+      updateResultPreview();
+      document.getElementById("section-update").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function deleteResult(id) {
+      const target = state.results.find(r => r.id === id);
+      if (!target) return;
+      state.results = state.results.filter(r => r.id !== id);
+      if (editingResultId === id) resetResultForm();
+      saveState(`Removed "${target.tournament}"`);
+      renderResults();
+    }
+
+    function resetResultForm() {
+      editingResultId = null;
+      document.getElementById("result-form").reset();
+      document.getElementById("res-start").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("res-submit-btn").textContent = "Save Result";
+      document.getElementById("cancel-edit-btn").style.display = "none";
+      updateResultPreview();
+    }
+
+    /* ================= 2. KEY NUMBERS (HERO STATS) ================= */
+    function renderStats() {
+      const list = document.getElementById("stats-list");
+      list.innerHTML = state.stats.map(s => `
+        <div class="stat-row">
+          <input class="input" type="text" value="${esc(s.title)}" placeholder="Stat Title" onchange="updateStat('${s.id}', 'title', this.value)" />
+          <input class="input stat-val-input" type="text" value="${esc(s.value)}" placeholder="Value" onchange="updateStat('${s.id}', 'value', this.value)" />
+          <button type="button" class="icon-btn danger" onclick="deleteStatRow('${s.id}')" title="Remove row" aria-label="Remove stat row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function updateStat(id, field, value) {
+      const stat = state.stats.find(s => s.id === id);
+      if (!stat) return;
+      stat[field] = value.trim();
+      saveState("Saved");
+    }
+
+    function addStatRow() {
+      state.stats.push({ id: "s_" + Date.now(), title: "", value: "" });
+      renderStats();
+      saveState("Added stat row");
+    }
+
+    function deleteStatRow(id) {
+      state.stats = state.stats.filter(s => s.id !== id);
+      renderStats();
+      saveState("Removed stat row");
+    }
+
+    /* ================= 3. UPCOMING EVENTS ================= */
+    function renderUpcoming() {
+      const list = document.getElementById("upcoming-list");
+      const datalist = document.getElementById("upcoming-datalist");
+
+      const comingUpResults = state.results
+        .filter(r => formatResultBadge(r.rounds, r.finishPlace, r.isTied).text === "Coming Up")
+        .map(r => r.tournament);
+      const allOptions = [...new Set([...state.upcoming.map(u => u.tournament), ...comingUpResults])];
+      datalist.innerHTML = allOptions.map(name => `<option value="${esc(name)}"></option>`).join("");
+
+      if (state.upcoming.length === 0) {
+        list.innerHTML = `<div class="empty-msg">No upcoming events. Add one below.</div>`;
+        return;
+      }
+
+      list.innerHTML = state.upcoming.map(u => `
+        <div class="upcoming-row">
+          <div class="upcoming-info">
+            <span class="upcoming-name">${esc(u.tournament)}</span>
+            <span class="upcoming-meta"><span class="upcoming-date">${esc(u.startDate ? formatDateRange(u.startDate, u.endDate) : u.date)}</span>${u.tour ? ` &middot; ${esc(u.tour)}` : ""}</span>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="prefillFromUpcoming('${u.id}')">Enter Score</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editUpcoming('${u.id}')">Edit</button>
+            <button type="button" class="icon-btn danger" onclick="removeUpcoming('${u.id}')" title="Remove" aria-label="Remove upcoming event">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function prefillFromUpcoming(id) {
+      const u = state.upcoming.find(item => item.id === id);
+      if (!u) return;
+      editingResultId = null;
+      document.getElementById("res-name").value = u.tournament;
+      document.getElementById("res-start").value = u.startDate || new Date().toISOString().slice(0, 10);
+      document.getElementById("res-end").value = u.endDate || "";
+      document.getElementById("res-yardage").value = "";
+      document.getElementById("res-r1").value = "";
+      document.getElementById("res-r2").value = "";
+      document.getElementById("res-r3").value = "";
+      document.getElementById("res-r4").value = "";
+      document.getElementById("res-place").value = "";
+      document.getElementById("res-tied").checked = false;
+      document.getElementById("res-submit-btn").textContent = "Save Result";
+      document.getElementById("cancel-edit-btn").style.display = "none";
+      updateResultPreview();
+      document.getElementById("section-update").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("res-r1").focus();
+    }
+
+    function handleAddUpcoming(e) {
+      e.preventDefault();
+      const tournament = document.getElementById("up-name").value.trim();
+      const startDate = document.getElementById("up-start").value;
+      const endDate = document.getElementById("up-end").value || startDate;
+      const date = formatDateRange(startDate, endDate);
+      const tour = document.getElementById("up-tour").value.trim();
+
+      if (editingUpcomingId) {
+        const u = state.upcoming.find(item => item.id === editingUpcomingId);
+        if (u) Object.assign(u, { tournament, startDate, endDate, date, tour });
+        saveState(`Updated "${tournament}"`);
+      } else {
+        state.upcoming.push({ id: "u_" + Date.now(), tournament, startDate, endDate, date, tour });
+        saveState(`Added "${tournament}"`);
+      }
+      resetUpcomingForm();
+      renderUpcoming();
+    }
+
+    function editUpcoming(id) {
+      const u = state.upcoming.find(item => item.id === id);
+      if (!u) return;
+      editingUpcomingId = id;
+      document.getElementById("up-name").value = u.tournament;
+      document.getElementById("up-start").value = u.startDate || "";
+      document.getElementById("up-end").value = u.endDate || "";
+      document.getElementById("up-tour").value = u.tour || "";
+      document.getElementById("up-submit-btn").textContent = "Save Event";
+      document.getElementById("up-cancel-btn").style.display = "inline-flex";
+      document.getElementById("up-name").focus();
+    }
+
+    function removeUpcoming(id) {
+      const target = state.upcoming.find(u => u.id === id);
+      if (!target) return;
+      state.upcoming = state.upcoming.filter(u => u.id !== id);
+      saveState(`Removed "${target.tournament}"`);
+      renderUpcoming();
+    }
+
+    function resetUpcomingForm() {
+      editingUpcomingId = null;
+      document.getElementById("up-name").value = "";
+      document.getElementById("up-start").value = "";
+      document.getElementById("up-end").value = "";
+      document.getElementById("up-tour").value = "";
+      document.getElementById("up-submit-btn").textContent = "+ Add Upcoming Event";
+      document.getElementById("up-cancel-btn").style.display = "none";
+    }
+
+    /* ================= 4. PAST TOURNAMENT RESULTS ================= */
+    function renderResults() {
+      const tbody = document.getElementById("results-tbody");
+      const sorted = [...state.results].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
+
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">No tournament results yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sorted.map(r => {
+        const badge = formatResultBadge(r.rounds, r.finishPlace, r.isTied);
+        return `
+          <tr>
+            <td class="date-cell">${esc(formatDateRange(r.startDate, r.endDate))}</td>
+            <td class="tourney-cell">${esc(r.tournament)}</td>
+            <td class="yardage-cell">${r.yardage ? `${esc(r.yardage)} yds` : ""}</td>
+            <td class="result-cell"><span class="${badge.cls}">${esc(badge.text)}</span></td>
+            <td class="actions-cell">
+              <div class="row-actions" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="editResult('${r.id}')">Edit</button>
+                <button type="button" class="icon-btn danger" onclick="deleteResult('${r.id}')" title="Delete" aria-label="Delete result">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportResultsCSV() {
+      const headers = ["Year", "Date", "Tournament", "Yardage", "Result", "Last Updated"];
+      const csvEsc = v => /[",\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
+      const sorted = [...state.results].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
+      const lines = [headers.join(",")];
+      sorted.forEach((r, idx) => {
+        const badge = formatResultBadge(r.rounds, r.finishPlace, r.isTied);
+        lines.push([
+          (r.startDate || "").slice(0, 4),
+          formatDateRange(r.startDate, r.endDate),
+          r.tournament,
+          r.yardage ? `${r.yardage} yards` : "",
+          badge.text,
+          idx === 0 ? state.lastUpdated : ""
+        ].map(csvEsc).join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "reece-goodson-results.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported Results CSV");
+    }
+
+    /* ================= LIVE SITE PREVIEW MODAL ================= */
+    function openPreviewModal() {
+      renderSitePreview();
+      document.getElementById("preview-modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePreviewModal() {
+      document.getElementById("preview-modal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function setPreviewViewport(mode) {
+      const frame = document.getElementById("preview-frame");
+      const btnD = document.getElementById("vp-desktop-btn");
+      const btnM = document.getElementById("vp-mobile-btn");
+      if (mode === "mobile") {
+        frame.classList.add("is-mobile");
+        btnM.classList.add("active");
+        btnD.classList.remove("active");
+      } else {
+        frame.classList.remove("is-mobile");
+        btnD.classList.add("active");
+        btnM.classList.remove("active");
+      }
+    }
+
+    function renderSitePreview() {
+      const statMap = {};
+      state.stats.forEach(s => {
+        if (s.title && s.value) statMap[s.title.trim().toLowerCase()] = s.value.trim();
+      });
+
+      const height = statMap["height"] || "6'1\"";
+      const weight = (statMap["weight"] || "180").replace(/\s*(lbs|pounds)$/i, "");
+      const hi = (statMap["handicap index"] || "+0.1").replace(/\s*hi$/i, "");
+      document.getElementById("pv-vitals").textContent = `Lefty golfer · ${height} · ${weight} pounds · ${hi} HI`;
+
+      // Hero Key Numbers card (first 6 stats)
+      const heroStats = state.stats.filter(s => s.title && s.value).slice(0, 6);
+      document.getElementById("pv-hero-metrics").innerHTML = heroStats.map(s => `
+        <div>
+          <div class="pv-hero-val">${esc(s.value)}</div>
+          <div class="pv-hero-lbl">${esc(s.title)}</div>
+        </div>
+      `).join("");
+
+      // Performance Metrics bento grid (all stats)
+      document.getElementById("pv-bento-metrics").innerHTML = state.stats
+        .filter(s => s.title && s.value)
+        .map(s => `
+          <div class="pv-bento-card">
+            <div class="pv-bento-lbl">${esc(s.title)}</div>
+            <div class="pv-bento-val">${esc(s.value)}</div>
+          </div>
+        `).join("");
+
+      // Upcoming 2027 Schedule title-first calendar boxes
+      const upGrid = document.getElementById("pv-upcoming-grid");
+      if (state.upcoming.length === 0) {
+        upGrid.innerHTML = `<div class="empty-msg">No upcoming events scheduled.</div>`;
+      } else {
+        upGrid.innerHTML = state.upcoming.map(u => {
+          const displayDate = u.startDate ? formatDateRange(u.startDate, u.endDate) : u.date;
+          return `
+            <div class="pv-cal-card">
+              <div class="pv-cal-top">
+                <div class="pv-cal-title">${esc(u.tournament)}</div>
+              </div>
+              <div class="pv-cal-body">
+                <div class="pv-cal-date">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  ${esc(displayDate)}
+                </div>
+                ${u.tour ? `<div class="pv-cal-tour">${esc(u.tour)}</div>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Tournament Results table
+      document.getElementById("pv-last-updated").textContent = `Last updated: ${state.lastUpdated}`;
+      const sorted = [...state.results].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
+      document.getElementById("pv-results-tbody").innerHTML = sorted.map(r => {
+        const badge = formatResultBadge(r.rounds, r.finishPlace, r.isTied);
+        return `
+          <tr>
+            <td class="date-cell pv-td-date">${esc(formatDateRange(r.startDate, r.endDate))}</td>
+            <td class="tourney-cell pv-td-tourney">${esc(r.tournament)}</td>
+            <td class="yardage-cell pv-td-yard">${r.yardage ? `${esc(r.yardage)} yards` : ""}</td>
+            <td class="pv-td-res" style="text-align:right;"><span class="${badge.cls}">${esc(badge.text)}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("preview-modal").addEventListener("click", e => {
+      if (e.target.id === "preview-modal") closePreviewModal();
+    });
+
+    function renderAll() {
+      document.getElementById("last-updated-text").textContent = `Last updated: ${state.lastUpdated}`;
+      renderStats();
+      renderUpcoming();
+      renderResults();
+    }
+
+    document.getElementById("res-start").value = new Date().toISOString().slice(0, 10);
+    renderAll();
+  </script>
+</body>
+</html>
